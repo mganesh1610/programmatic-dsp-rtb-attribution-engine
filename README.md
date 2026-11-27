@@ -6,6 +6,8 @@
 
 [Public auction replay and diagnostics](public_replay/README.md) provides a pinned 200,000-record iPinYou sample, schema validation, SQLite/SQL diagnostics, training-only parameter selection and holdout evaluation. In the executed 100,000-record test replay, the selected linear policy retained 45 clicks versus a constant-bid baseline while lowering replay cost per click by 31.6%. See the complete [machine-readable results](public_replay/results/validation_summary.json).
 
+[Stochastic budget pacing & pCTR calibration](stochastic_pacing_calibration/README.md) recalibrates the sample's upstream pCTR on TRAIN (ECE -28.7%, log loss -10.0% on TEST; AUC 0.73, 4.6x top-decile click lift) and simulates 1,000 Poisson/lognormal traffic days, where a feedback bid-multiplier controller lifted clicks 16.5% at 8.1% lower CPC and cut early budget exhaustion from 31.7% of days to zero versus greedy bidding.
+
 End-to-end programmatic advertising technology, RTB bid optimization, multi-touch attribution, DMP/CDP audience segmentation, and trading-desk analytics suite built with **Python, SQL (`SQL Joins & CTEs`), BigQuery, Power BI, Looker Studio, and Tableau**.
 
 ---

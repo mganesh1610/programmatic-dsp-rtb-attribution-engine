@@ -1,0 +1,17 @@
+name: Validate stochastic pacing and calibration
+on:
+  push:
+    paths: ['stochastic_pacing_calibration/**', 'public_replay/auction_diagnostics.py', '.github/workflows/stochastic_pacing_calibration.yml']
+  pull_request:
+    paths: ['stochastic_pacing_calibration/**', 'public_replay/auction_diagnostics.py']
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s stochastic_pacing_calibration -v
+      - run: python stochastic_pacing_calibration/pacing_calibration.py --days 200 --train-days 10 --output-dir /tmp/spc

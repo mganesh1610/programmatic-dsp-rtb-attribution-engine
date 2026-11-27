@@ -1,0 +1,82 @@
+{
+  "dataset": "iPinYou advertiser 1458 sample (wnzhang/rtbcontrol)",
+  "upstream_commit": "56f8aea7b9f67eaf6d8d731fc091016f22f2739d",
+  "rows": {
+    "train": 100000,
+    "test": 100000
+  },
+  "calibration": {
+    "platt_intercept": -2.1880998245085075,
+    "platt_slope": 0.5928900457166434,
+    "test_observed_ctr": 0.00065,
+    "test_mean_raw_pctr": 0.0005766913,
+    "test_mean_calibrated_pctr": 0.0007247606225743796,
+    "raw": {
+      "log_loss": 0.005592219596176579,
+      "brier": 0.0007754636036174,
+      "ece": 0.00037823924000000007
+    },
+    "calibrated": {
+      "log_loss": 0.00503372230237775,
+      "brier": 0.0006457395310665149,
+      "ece": 0.0002694969341616482
+    },
+    "auc": 0.7348692804168864,
+    "top_decile_click_lift": 4.615384615384616,
+    "ece_reduction_pct": 28.749609860243975,
+    "log_loss_reduction_pct": 9.987041535004748
+  },
+  "simulation": {
+    "daily_budget_units": 856244,
+    "days": 1000,
+    "slots": 24,
+    "scale": 0.5,
+    "shock_sigma": 0.3,
+    "seed": 20261126,
+    "base_bids_selected_on_train": {
+      "greedy": 70,
+      "throttle": 70,
+      "feedback": 30
+    },
+    "early_exhaustion_definition": "spend >= 98% of budget by slot 20 of 24",
+    "mean_requests_per_day": 50000.0,
+    "shock_p05": 0.588907589991845,
+    "shock_p95": 1.5176163830055545,
+    "policies": {
+      "greedy": {
+        "mean_clicks": 13.841,
+        "clicks_p05": 7.0,
+        "clicks_p95": 21.0,
+        "mean_budget_utilization": 0.9102501494900986,
+        "cpc_units": 56310.68773932519,
+        "early_exhaustion_rate": 0.317,
+        "mean_pacing_rmse": 0.11335683585368601
+      },
+      "throttle": {
+        "mean_clicks": 14.079,
+        "clicks_p05": 7.0,
+        "clicks_p95": 21.0,
+        "mean_budget_utilization": 0.9069732739733066,
+        "cpc_units": 55159.48746359827,
+        "early_exhaustion_rate": 0.0,
+        "mean_pacing_rmse": 0.06233396711772264
+      },
+      "feedback": {
+        "mean_clicks": 16.127,
+        "clicks_p05": 8.0,
+        "clicks_p95": 25.0,
+        "mean_budget_utilization": 0.9744706181882734,
+        "cpc_units": 51738.36547404973,
+        "early_exhaustion_rate": 0.0,
+        "mean_pacing_rmse": 0.04586291755559974
+      }
+    },
+    "feedback_vs_greedy": {
+      "click_lift_pct": 16.51614767719096,
+      "cpc_change_pct": -8.119812506005552,
+      "early_exhaustion_rate_greedy": 0.317,
+      "early_exhaustion_rate_feedback": 0.0,
+      "pacing_rmse_reduction_pct": 59.541109973467535
+    }
+  }
+}
