@@ -1,0 +1,30 @@
+name: "adtech_product_experimentation"
+version: "1.0.0"
+config-version: 2
+
+profile: "adtech_warehouse"
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  warehouse_dialects: ["snowflake", "databricks", "bigquery", "sqlite"]
+  primary_experiment_control_arm: "No E-Mail"
+  alpha_significance_level: 0.05
+
+models:
+  adtech_product_experimentation:
+    staging:
+      +materialized: view
+      +tags: ["staging", "adtech", "experimentation"]
+    intermediate:
+      +materialized: table
+      +tags: ["intermediate", "feature_engineering"]
+    marts:
+      +materialized: table
+      +tags: ["gold_mart", "looker_ready", "kpis"]

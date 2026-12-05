@@ -1,0 +1,93 @@
+version: 2
+
+sources:
+  - name: adtech_raw
+    description: "SHA-256 verified public ad-tech auction logs and randomized campaign experiment assignments."
+    tables:
+      - name: raw_hillstrom_experiments
+        description: "Hillstrom MineThatData 64,000-row randomized three-arm email marketing experiment."
+      - name: raw_ipinyou_auctions
+        description: "iPinYou campaign 1458 200,000-row RTB auction log (100,000 train + 100,000 test)."
+
+models:
+  - name: stg_ad_events
+    description: "Canonical event-level staging layer unifying campaign experiment assignments and RTB auction impressions."
+    columns:
+      - name: event_id
+        description: "Unique surrogate identifier per event across both source streams."
+        tests:
+          - unique
+          - not_null
+      - name: source_stream
+        description: "Upstream source stream identifier."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["campaign_experiment", "rtb_auction"]
+      - name: cohort_arm
+        description: "Assigned experiment arm or RTB split cohort."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["No E-Mail", "Mens E-Mail", "Womens E-Mail", "rtb_train_auction", "rtb_test_auction"]
+      - name: engagement_flag
+        description: "Binary indicator for visit or ad click."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: conversion_flag
+        description: "Binary indicator for conversion or click outcome."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+  - name: int_campaign_feature_metrics
+    description: "Intermediate feature-engineered cohort summary by stream, arm, channel, and propensity/history bucket."
+    columns:
+      - name: cohort_key
+        description: "Composite surrogate key for the feature cohort."
+        tests:
+          - unique
+          - not_null
+      - name: source_stream
+        tests:
+          - not_null
+      - name: event_count
+        tests:
+          - not_null
+      - name: conversion_rate
+        tests:
+          - not_null
+
+  - name: mart_product_experiment_kpis
+    description: "Gold-tier product experimentation KPI mart ready for Looker/LookML and BI consumption."
+    columns:
+      - name: experiment_kpi_key
+        description: "Primary key matching intermediate cohort_key."
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('int_campaign_feature_metrics')
+              field: cohort_key
+      - name: source_stream
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["campaign_experiment", "rtb_auction"]
+      - name: cohort_arm
+        tests:
+          - not_null
+      - name: conversion_rate_pct
+        tests:
+          - not_null
+      - name: engagement_rate_pct
+        tests:
+          - not_null
+      - name: is_treatment_arm
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]

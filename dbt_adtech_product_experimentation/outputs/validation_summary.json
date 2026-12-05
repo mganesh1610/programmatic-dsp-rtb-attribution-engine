@@ -1,0 +1,631 @@
+{
+  "module": "dbt_adtech_product_experimentation",
+  "warehouse_compatibility": [
+    "snowflake",
+    "databricks",
+    "bigquery",
+    "sqlite"
+  ],
+  "datasets": [
+    {
+      "key": "hillstrom",
+      "name": "Hillstrom MineThatData E-Mail Analytics Experiment",
+      "url": "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
+      "sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+      "rows": 64000
+    },
+    {
+      "key": "ipinyou_train",
+      "name": "Authors' iPinYou Campaign 1458 RTB Sample (Train)",
+      "url": "https://raw.githubusercontent.com/wnzhang/rtbcontrol/56f8aea7b9f67eaf6d8d731fc091016f22f2739d/exp-data/train.txt",
+      "sha256": "db0ecc0f49626993a2bbadab0561ddb3307926abc161f823e07b707c10aacefd",
+      "rows": 100000
+    },
+    {
+      "key": "ipinyou_test",
+      "name": "Authors' iPinYou Campaign 1458 RTB Sample (Test)",
+      "url": "https://raw.githubusercontent.com/wnzhang/rtbcontrol/56f8aea7b9f67eaf6d8d731fc091016f22f2739d/exp-data/test.txt",
+      "sha256": "ba3dc59962ec8f58ffb0ca3de5c833d4b589fc7215857f4ad7beb92726f24798",
+      "rows": 100000
+    }
+  ],
+  "dbt_pipeline_metrics": {
+    "total_staged_events": 264000,
+    "stream_row_counts": {
+      "campaign_experiment": 64000,
+      "rtb_auction": 200000
+    },
+    "intermediate_cohorts": 75,
+    "gold_mart_cohorts": 75,
+    "macros_compiled": [
+      "binary_flag",
+      "rate_pct",
+      "safe_divide",
+      "spend_efficiency_index"
+    ]
+  },
+  "dbt_qa_summary": {
+    "total_tests": 32,
+    "passed": 32,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "tests": [
+      {
+        "name": "unique__stg_ad_events__event_id",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__stg_ad_events__event_id",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__stg_ad_events__source_stream",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "accepted_values__stg_ad_events__source_stream",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__stg_ad_events__cohort_arm",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "accepted_values__stg_ad_events__cohort_arm",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__stg_ad_events__engagement_flag",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "accepted_values__stg_ad_events__engagement_flag",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__stg_ad_events__conversion_flag",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "accepted_values__stg_ad_events__conversion_flag",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "unique__int_campaign_feature_metrics__cohort_key",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__int_campaign_feature_metrics__cohort_key",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__int_campaign_feature_metrics__source_stream",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__int_campaign_feature_metrics__event_count",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__int_campaign_feature_metrics__conversion_rate",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "unique__mart_product_experiment_kpis__experiment_kpi_key",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__mart_product_experiment_kpis__experiment_kpi_key",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "relationships__mart_product_experiment_kpis__experiment_kpi_key",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__mart_product_experiment_kpis__source_stream",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "accepted_values__mart_product_experiment_kpis__source_stream",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__mart_product_experiment_kpis__cohort_arm",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__mart_product_experiment_kpis__conversion_rate_pct",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__mart_product_experiment_kpis__engagement_rate_pct",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null__mart_product_experiment_kpis__is_treatment_arm",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "accepted_values__mart_product_experiment_kpis__is_treatment_arm",
+        "category": "schema_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "row_count_staging_equals_264000",
+        "category": "singular_qa_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "row_count_mart_reconciles_to_staging",
+        "category": "singular_qa_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "conversions_reconcile_mart_vs_staging",
+        "category": "singular_qa_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "engagements_reconcile_mart_vs_staging",
+        "category": "singular_qa_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "non_negative_revenue_and_media_cost",
+        "category": "singular_qa_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "conversion_le_engagement_campaign_experiment",
+        "category": "singular_qa_test",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "sqlite_pragma_integrity_check",
+        "category": "warehouse_integrity",
+        "failures": 0,
+        "passed": true
+      }
+    ]
+  },
+  "experiment_hypothesis_testing": {
+    "sample_ratio_mismatch": {
+      "observed_counts": [
+        21306,
+        21307,
+        21387
+      ],
+      "expected_per_arm": 21333.33,
+      "chi_square_stat": 0.2025,
+      "df": 2,
+      "p_value": 0.903693,
+      "srm_detected_alpha_0_01": false
+    },
+    "contrasts": [
+      {
+        "contrast": "Mens E-Mail vs No E-Mail",
+        "treatment_n": 21307,
+        "control_n": 21306,
+        "conversion": {
+          "treatment_rate": 0.012531,
+          "control_rate": 0.005726,
+          "absolute_lift_pp": 0.6805,
+          "relative_lift_pct": 118.8422,
+          "wilson_newcombe_95_ci_pp": [
+            0.5014,
+            0.8641
+          ],
+          "z_statistic": 7.3851,
+          "two_sided_p_value": 1.523223500595558e-13,
+          "holm_adjusted_p_value": 4.569670501786674e-13
+        },
+        "visit": {
+          "treatment_rate": 0.182757,
+          "control_rate": 0.106167,
+          "absolute_lift_pp": 7.659,
+          "relative_lift_pct": 72.1405,
+          "wilson_newcombe_95_ci_pp": [
+            6.9953,
+            8.3227
+          ],
+          "z_statistic": 22.486,
+          "two_sided_p_value": 5.6851654828026455e-112,
+          "holm_adjusted_p_value": 1.7055496448407936e-111
+        },
+        "spend_per_assigned": {
+          "treatment_mean": 1.4226,
+          "control_mean": 0.6528,
+          "mean_difference": 0.7698,
+          "approximate_95_ci": [
+            0.4851,
+            1.0545
+          ],
+          "t_statistic": 5.3001,
+          "two_sided_p_value": 1.1571368879646441e-07
+        }
+      },
+      {
+        "contrast": "Womens E-Mail vs No E-Mail",
+        "treatment_n": 21387,
+        "control_n": 21306,
+        "conversion": {
+          "treatment_rate": 0.008837,
+          "control_rate": 0.005726,
+          "absolute_lift_pp": 0.3111,
+          "relative_lift_pct": 54.3313,
+          "wilson_newcombe_95_ci_pp": [
+            0.1502,
+            0.4745
+          ],
+          "z_statistic": 3.7796,
+          "two_sided_p_value": 0.00015710512910668492,
+          "holm_adjusted_p_value": 0.00015710512910668492
+        },
+        "visit": {
+          "treatment_rate": 0.1514,
+          "control_rate": 0.106167,
+          "absolute_lift_pp": 4.5233,
+          "relative_lift_pct": 42.6055,
+          "wilson_newcombe_95_ci_pp": [
+            3.8894,
+            5.1574
+          ],
+          "z_statistic": 13.9492,
+          "two_sided_p_value": 3.182403159334925e-44,
+          "holm_adjusted_p_value": 3.182403159334925e-44
+        },
+        "spend_per_assigned": {
+          "treatment_mean": 1.0772,
+          "control_mean": 0.6528,
+          "mean_difference": 0.4244,
+          "approximate_95_ci": [
+            0.169,
+            0.6799
+          ],
+          "t_statistic": 3.2564,
+          "two_sided_p_value": 0.0011284596637324738
+        }
+      },
+      {
+        "contrast": "Combined E-Mail vs No E-Mail",
+        "treatment_n": 42694,
+        "control_n": 21306,
+        "conversion": {
+          "treatment_rate": 0.010681,
+          "control_rate": 0.005726,
+          "absolute_lift_pp": 0.4955,
+          "relative_lift_pct": 86.5263,
+          "wilson_newcombe_95_ci_pp": [
+            0.3508,
+            0.6333
+          ],
+          "z_statistic": 6.2438,
+          "two_sided_p_value": 4.2716137951449683e-10,
+          "holm_adjusted_p_value": 8.543227590289937e-10
+        },
+        "visit": {
+          "treatment_rate": 0.167049,
+          "control_rate": 0.106167,
+          "absolute_lift_pp": 6.0882,
+          "relative_lift_pct": 57.3453,
+          "wilson_newcombe_95_ci_pp": [
+            5.5404,
+            6.6291
+          ],
+          "z_statistic": 20.5101,
+          "two_sided_p_value": 1.749786996758088e-93,
+          "holm_adjusted_p_value": 3.499573993516176e-93
+        },
+        "spend_per_assigned": {
+          "treatment_mean": 1.2496,
+          "control_mean": 0.6528,
+          "mean_difference": 0.5968,
+          "approximate_95_ci": [
+            0.3762,
+            0.8174
+          ],
+          "t_statistic": 5.3022,
+          "two_sided_p_value": 1.1441240089858132e-07
+        }
+      }
+    ]
+  },
+  "ols_regression_spend_impact": {
+    "n_observations": 64000,
+    "n_parameters": 10,
+    "r_squared": 0.001136,
+    "adjusted_r_squared": 0.000996,
+    "rmse": 15.027784,
+    "coefficients": {
+      "intercept": {
+        "estimate": -0.053348,
+        "hc1_se": 0.460199,
+        "t_stat": -0.1159,
+        "p_value": 0.9077132592125561
+      },
+      "is_mens_email": {
+        "estimate": 0.769525,
+        "hc1_se": 0.145172,
+        "t_stat": 5.3008,
+        "p_value": 1.1530214085084865e-07
+      },
+      "is_womens_email": {
+        "estimate": 0.426638,
+        "hc1_se": 0.130273,
+        "t_stat": 3.275,
+        "p_value": 0.0010567872317076635
+      },
+      "recency": {
+        "estimate": -0.059347,
+        "hc1_se": 0.017334,
+        "t_stat": -3.4238,
+        "p_value": 0.0006175674302991854
+      },
+      "log_history": {
+        "estimate": 0.108195,
+        "hc1_se": 0.072319,
+        "t_stat": 1.4961,
+        "p_value": 0.1346337629370056
+      },
+      "is_newbie": {
+        "estimate": -0.304977,
+        "hc1_se": 0.11838,
+        "t_stat": -2.5763,
+        "p_value": 0.009987400168134375
+      },
+      "mens_affinity": {
+        "estimate": 0.775927,
+        "hc1_se": 0.281647,
+        "t_stat": 2.755,
+        "p_value": 0.005869844995250876
+      },
+      "womens_affinity": {
+        "estimate": 0.668363,
+        "hc1_se": 0.289522,
+        "t_stat": 2.3085,
+        "p_value": 0.020970934118652442
+      },
+      "zip_urban": {
+        "estimate": -0.130436,
+        "hc1_se": 0.176678,
+        "t_stat": -0.7383,
+        "p_value": 0.46034998870277644
+      },
+      "zip_suburban": {
+        "estimate": -0.186027,
+        "hc1_se": 0.17432,
+        "t_stat": -1.0672,
+        "p_value": 0.28589978858315485
+      }
+    }
+  },
+  "logistic_regression_impact": {
+    "campaign_visit_propensity": {
+      "n_observations": 64000,
+      "positive_events": 9394,
+      "log_likelihood": -25736.543,
+      "mcfadden_pseudo_r2": 0.035848,
+      "in_sample_auc_roc": 0.637567,
+      "coefficients": {
+        "intercept": {
+          "log_odds": -2.877131,
+          "odds_ratio": 0.0563,
+          "se": 0.070914,
+          "z_stat": -40.572,
+          "p_value": 0.0
+        },
+        "is_mens_email": {
+          "log_odds": 0.646318,
+          "odds_ratio": 1.9085,
+          "se": 0.028764,
+          "z_stat": 22.4701,
+          "p_value": 8.147890604712084e-112
+        },
+        "is_womens_email": {
+          "log_odds": 0.417251,
+          "odds_ratio": 1.5178,
+          "se": 0.029609,
+          "z_stat": 14.0919,
+          "p_value": 4.2577952081463835e-45
+        },
+        "recency": {
+          "log_odds": -0.054196,
+          "odds_ratio": 0.9472,
+          "se": 0.003384,
+          "z_stat": -16.0136,
+          "p_value": 1.0267000795940763e-57
+        },
+        "log_history": {
+          "log_odds": 0.106841,
+          "odds_ratio": 1.1128,
+          "se": 0.012705,
+          "z_stat": 8.4094,
+          "p_value": 4.1215678611140164e-17
+        },
+        "is_newbie": {
+          "log_odds": -0.520226,
+          "odds_ratio": 0.5944,
+          "se": 0.023346,
+          "z_stat": -22.2832,
+          "p_value": 5.373612339220574e-110
+        },
+        "mens_affinity": {
+          "log_odds": 0.574007,
+          "odds_ratio": 1.7754,
+          "se": 0.036641,
+          "z_stat": 15.6655,
+          "p_value": 2.602941210813546e-55
+        },
+        "womens_affinity": {
+          "log_odds": 0.728385,
+          "odds_ratio": 2.0717,
+          "se": 0.037061,
+          "z_stat": 19.6535,
+          "p_value": 5.396452072545828e-86
+        }
+      }
+    },
+    "campaign_conversion_propensity": {
+      "n_observations": 64000,
+      "positive_events": 578,
+      "log_likelihood": -3219.5776,
+      "mcfadden_pseudo_r2": 0.023206,
+      "in_sample_auc_roc": 0.639741,
+      "coefficients": {
+        "intercept": {
+          "log_odds": -6.139546,
+          "odds_ratio": 0.0022,
+          "se": 0.269176,
+          "z_stat": -22.8086,
+          "p_value": 3.763936795885887e-115
+        },
+        "is_mens_email": {
+          "log_odds": 0.790844,
+          "odds_ratio": 2.2053,
+          "se": 0.109791,
+          "z_stat": 7.2032,
+          "p_value": 5.882913496620141e-13
+        },
+        "is_womens_email": {
+          "log_odds": 0.4384,
+          "odds_ratio": 1.5502,
+          "se": 0.116618,
+          "z_stat": 3.7593,
+          "p_value": 0.000170398887342913
+        },
+        "recency": {
+          "log_odds": -0.062261,
+          "odds_ratio": 0.9396,
+          "se": 0.012764,
+          "z_stat": -4.878,
+          "p_value": 1.0716820378918268e-06
+        },
+        "log_history": {
+          "log_odds": 0.188483,
+          "odds_ratio": 1.2074,
+          "se": 0.047634,
+          "z_stat": 3.9569,
+          "p_value": 7.593476398347083e-05
+        },
+        "is_newbie": {
+          "log_odds": -0.356853,
+          "odds_ratio": 0.6999,
+          "se": 0.086178,
+          "z_stat": -4.1409,
+          "p_value": 3.459993180711424e-05
+        },
+        "mens_affinity": {
+          "log_odds": 0.382972,
+          "odds_ratio": 1.4666,
+          "se": 0.127291,
+          "z_stat": 3.0086,
+          "p_value": 0.0026241667188703272
+        },
+        "womens_affinity": {
+          "log_odds": 0.513752,
+          "odds_ratio": 1.6716,
+          "se": 0.129364,
+          "z_stat": 3.9714,
+          "p_value": 7.146297111099125e-05
+        }
+      }
+    },
+    "rtb_click_calibration_holdout": {
+      "train_rows": 100000,
+      "test_rows": 100000,
+      "coefficients": {
+        "intercept": {
+          "log_odds": -4.300159,
+          "odds_ratio": 0.0136,
+          "se": 0.717384,
+          "z_stat": -5.9942,
+          "p_value": 2.0446535633529192e-09
+        },
+        "logit_pctr": {
+          "log_odds": 0.586359,
+          "odds_ratio": 1.7974,
+          "se": 0.043416,
+          "z_stat": 13.5055,
+          "p_value": 1.4520918082869114e-41
+        },
+        "log1p_market_price": {
+          "log_odds": 0.503099,
+          "odds_ratio": 1.6538,
+          "se": 0.145268,
+          "z_stat": 3.4633,
+          "p_value": 0.0005336820357710226
+        }
+      },
+      "test_raw_pctr_metrics": {
+        "auc_roc": 0.734869,
+        "log_loss": 0.005592,
+        "brier_score": 0.000775,
+        "ece_10_bins": 0.000378
+      },
+      "test_calibrated_logistic_metrics": {
+        "auc_roc": 0.754382,
+        "log_loss": 0.005004,
+        "brier_score": 0.000647,
+        "ece_10_bins": 0.000185
+      },
+      "test_ece_reduction_pct": 51.0582,
+      "test_log_loss_reduction_pct": 10.515
+    }
+  }
+}

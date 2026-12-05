@@ -1,0 +1,67 @@
+stages:
+  - lint_sql
+  - build_models
+  - data_quality_tests
+  - statistical_validation
+
+variables:
+  PYTHONUNBUFFERED: "1"
+  MODULE_DIR: "dbt_adtech_product_experimentation"
+
+sql_and_lookml_lint:
+  stage: lint_sql
+  image: python:3.12-slim
+  script:
+    - |
+      python3 -c "
+      from pathlib import Path
+      root = Path('${MODULE_DIR}')
+      required = [
+        'dbt_project.yml',
+        'macros/kpi_macros.sql',
+        'models/staging/stg_ad_events.sql',
+        'models/intermediate/int_campaign_feature_metrics.sql',
+        'models/marts/mart_product_experiment_kpis.sql',
+        'models/schema.yml',
+        'lookml/ad_product_experimentation.model.lkml',
+        'lookml/ad_experiment_gold_mart.view.lkml',
+      ]
+      for rel in required:
+        p = root / rel
+        assert p.exists() and p.stat().st_size > 0, f'Missing or empty: {p}'
+      print('All dbt, SQL, and LookML artifacts verified.')
+      "
+
+dbt_pipeline_build:
+  stage: build_models
+  image: python:3.12-slim
+  script:
+    - python3 ${MODULE_DIR}/run_pipeline.py
+  artifacts:
+    paths:
+      - ${MODULE_DIR}/outputs/validation_summary.json
+      - ${MODULE_DIR}/outputs/mart_product_experiment_kpis.csv
+    expire_in: 7 days
+
+dbt_schema_and_qa_gate:
+  stage: data_quality_tests
+  image: python:3.12-slim
+  needs: ["dbt_pipeline_build"]
+  script:
+    - |
+      python3 -c "
+      import json
+      from pathlib import Path
+      summary = json.loads(Path('${MODULE_DIR}/outputs/validation_summary.json').read_text())
+      qa = summary['dbt_qa_summary']
+      assert qa['failed'] == 0, f'QA gate failed: {qa}'
+      assert qa['pass_rate_pct'] == 100.0, f'Expected 100% pass rate, got {qa}'
+      print(f\"QA gate passed: {qa['passed']}/{qa['total_tests']} checks (100.0%).\")
+      "
+
+experiment_regression_and_unit_tests:
+  stage: statistical_validation
+  image: python:3.12-slim
+  needs: ["dbt_schema_and_qa_gate"]
+  script:
+    - python3 -m unittest discover -s ${MODULE_DIR}/tests -v
