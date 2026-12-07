@@ -1,0 +1,430 @@
+{
+  "module": "dsp_delivery_diagnostics_multiagent_rca",
+  "total_verified_records": 264000,
+  "datasets": [
+    {
+      "key": "ipinyou_train",
+      "name": "Authors' iPinYou Campaign 1458 RTB Sample (Train)",
+      "url": "https://raw.githubusercontent.com/wnzhang/rtbcontrol/56f8aea7b9f67eaf6d8d731fc091016f22f2739d/exp-data/train.txt",
+      "sha256": "db0ecc0f49626993a2bbadab0561ddb3307926abc161f823e07b707c10aacefd",
+      "rows": 100000
+    },
+    {
+      "key": "ipinyou_test",
+      "name": "Authors' iPinYou Campaign 1458 RTB Sample (Test)",
+      "url": "https://raw.githubusercontent.com/wnzhang/rtbcontrol/56f8aea7b9f67eaf6d8d731fc091016f22f2739d/exp-data/test.txt",
+      "sha256": "ba3dc59962ec8f58ffb0ca3de5c833d4b589fc7215857f4ad7beb92726f24798",
+      "rows": 100000
+    },
+    {
+      "key": "hillstrom",
+      "name": "Hillstrom MineThatData E-Mail Analytics Experiment",
+      "url": "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
+      "sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+      "rows": 64000
+    }
+  ],
+  "sql_telemetry_warehouse": {
+    "sqlite_integrity": "ok",
+    "train_mean_ctr": 0.00079,
+    "train_median_100req_spend": 2014.0,
+    "shortfall_spend_threshold_80pct": 1611.2,
+    "exchange_train_400req_spend_baselines": {
+      "1": 7088.3721,
+      "2": 8228.5676,
+      "3": 10387.1364
+    },
+    "view_row_counts": {
+      "raw_rtb_auctions": 200000,
+      "raw_campaign_experiment": 64000,
+      "v_exchange_train_baselines": 3,
+      "v_exchange_delivery_health_drift": 3,
+      "v_flight_delivery_diagnostics": 1978,
+      "v_benchmark_rca_evidence": 497,
+      "v_live_test_rca_evidence": 249,
+      "v_campaign_experiment_arm_summary": 48
+    },
+    "exchange_delivery_health_drift": [
+      {
+        "exchange": 1,
+        "train_requests": 34794,
+        "test_requests": 33407,
+        "train_avg_price": 60.948,
+        "test_avg_price": 69.0502,
+        "price_inflation_pct": 13.29,
+        "train_avg_pctr": 0.000686,
+        "test_avg_pctr": 0.000471,
+        "pctr_drift_pct": -31.33,
+        "train_realized_ctr": 0.00069,
+        "test_realized_ctr": 0.000688,
+        "realized_ctr_drift_pct": -0.19,
+        "test_ctr_calibration_ratio": 1.4615,
+        "train_avg_win_rate": 0.4786,
+        "test_avg_win_rate": 0.4011,
+        "win_rate_change_pct": -16.2,
+        "test_floor_blocked_rate": 0.5989,
+        "primary_exchange_regime_shift": "PCTR_DEFLATION_AND_PRICE_INFLATION"
+      },
+      {
+        "exchange": 2,
+        "train_requests": 29793,
+        "test_requests": 28098,
+        "train_avg_price": 73.9239,
+        "test_avg_price": 80.7895,
+        "price_inflation_pct": 9.29,
+        "train_avg_pctr": 0.000702,
+        "test_avg_pctr": 0.000741,
+        "pctr_drift_pct": 5.5,
+        "train_realized_ctr": 0.000839,
+        "test_realized_ctr": 0.000747,
+        "realized_ctr_drift_pct": -10.93,
+        "test_ctr_calibration_ratio": 1.0085,
+        "train_avg_win_rate": 0.496,
+        "test_avg_win_rate": 0.4479,
+        "win_rate_change_pct": -9.69,
+        "test_floor_blocked_rate": 0.5521,
+        "primary_exchange_regime_shift": "CLEARING_PRICE_INFLATION"
+      },
+      {
+        "exchange": 3,
+        "train_requests": 35413,
+        "test_requests": 38495,
+        "train_avg_price": 60.079,
+        "test_avg_price": 59.0511,
+        "price_inflation_pct": -1.71,
+        "train_avg_pctr": 0.000549,
+        "test_avg_pctr": 0.000548,
+        "pctr_drift_pct": -0.11,
+        "train_realized_ctr": 0.000847,
+        "test_realized_ctr": 0.000546,
+        "realized_ctr_drift_pct": -35.6,
+        "test_ctr_calibration_ratio": 0.9948,
+        "train_avg_win_rate": 0.508,
+        "test_avg_win_rate": 0.4379,
+        "win_rate_change_pct": -13.8,
+        "test_floor_blocked_rate": 0.5621,
+        "primary_exchange_regime_shift": "REALIZED_CTR_DECAY"
+      }
+    ]
+  },
+  "ml_delivery_shortfall_detector": {
+    "evaluation_protocol": "Strict out-of-time holdout (ipinyou_train -> ipinyou_test) using causal SQL window lags t-1..t-3",
+    "feature_count": 15,
+    "train_flights": 989,
+    "test_flights": 989,
+    "train_shortfall_rate": 0.2366,
+    "test_shortfall_rate": 0.2781,
+    "models": [
+      {
+        "model": "CalibratedLogisticRegression",
+        "train_flights": 989,
+        "test_flights": 989,
+        "test_positive_rate": 0.2781,
+        "roc_auc": 0.8712,
+        "pr_auc": 0.693,
+        "brier_score": 0.1425,
+        "ece_10_bins": 0.112,
+        "top_decile_precision": 0.8061,
+        "top_decile_capture_lift": 2.8991,
+        "top_decile_recall": 0.2873
+      },
+      {
+        "model": "CalibratedGradientBoosting",
+        "train_flights": 989,
+        "test_flights": 989,
+        "test_positive_rate": 0.2781,
+        "roc_auc": 0.8695,
+        "pr_auc": 0.6897,
+        "brier_score": 0.141,
+        "ece_10_bins": 0.0896,
+        "top_decile_precision": 0.7449,
+        "top_decile_capture_lift": 2.6789,
+        "top_decile_recall": 0.2655
+      },
+      {
+        "model": "CalibratedEnsemble",
+        "train_flights": 989,
+        "test_flights": 989,
+        "test_positive_rate": 0.2781,
+        "roc_auc": 0.8739,
+        "pr_auc": 0.7114,
+        "brier_score": 0.1388,
+        "ece_10_bins": 0.0944,
+        "top_decile_precision": 0.8265,
+        "top_decile_capture_lift": 2.9725,
+        "top_decile_recall": 0.2945
+      }
+    ],
+    "selected_model": {
+      "model": "CalibratedEnsemble",
+      "train_flights": 989,
+      "test_flights": 989,
+      "test_positive_rate": 0.2781,
+      "roc_auc": 0.8739,
+      "pr_auc": 0.7114,
+      "brier_score": 0.1388,
+      "ece_10_bins": 0.0944,
+      "top_decile_precision": 0.8265,
+      "top_decile_capture_lift": 2.9725,
+      "top_decile_recall": 0.2945
+    }
+  },
+  "multiagent_rca_workflow": {
+    "workflow_backend": "langgraph.graph.StateGraph",
+    "agents": [
+      "telemetry_diagnostics_agent",
+      "causal_attribution_agent",
+      "spend_recovery_remediation_agent"
+    ],
+    "held_out_fault_benchmark": {
+      "train_calibration_flights": 248,
+      "held_out_test_flights": 249,
+      "fault_classes": [
+        "HEALTHY_ON_PACE",
+        "BID_FLOOR_SUPPRESSION",
+        "PCTR_MODEL_UNDER_CALIBRATION",
+        "PACING_BUDGET_THROTTLING",
+        "INVENTORY_QUALITY_CTR_DECAY"
+      ],
+      "baseline_thresholds_train_only": {
+        "global_price_p85": 78.836625,
+        "global_pctr_p15": 0.000197,
+        "global_pctr_p90": 0.001738,
+        "global_win_rate_p15": 0.38425,
+        "budget_util_cap": 0.95,
+        "budget_blocked_cap": 0.08,
+        "obs_bid_ratio_floor": 0.82,
+        "ctr_ratio_floor": 0.5
+      },
+      "fixed_threshold_rule_baseline": {
+        "accuracy": 0.6426,
+        "accuracy_pct": 64.26,
+        "correct": 160,
+        "total": 249,
+        "macro_f1": 0.6184,
+        "confusion_matrix": [
+          [
+            23,
+            2,
+            11,
+            0,
+            14
+          ],
+          [
+            3,
+            46,
+            1,
+            0,
+            0
+          ],
+          [
+            5,
+            11,
+            29,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            50,
+            0
+          ],
+          [
+            20,
+            1,
+            1,
+            15,
+            12
+          ]
+        ]
+      },
+      "langgraph_multiagent_rca": {
+        "accuracy": 0.9157,
+        "accuracy_pct": 91.57,
+        "correct": 228,
+        "total": 249,
+        "macro_f1": 0.9146,
+        "confusion_matrix": [
+          [
+            42,
+            4,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            50,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            49,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            49,
+            0
+          ],
+          [
+            5,
+            6,
+            0,
+            0,
+            38
+          ]
+        ]
+      },
+      "accuracy_gain_pp": 27.31,
+      "macro_f1_gain_pp": 29.63,
+      "mcnemar_test": {
+        "agent_right_baseline_wrong_n01": 72,
+        "baseline_right_agent_wrong_n10": 4,
+        "chi_square": 59.0658,
+        "p_value": 1.524874355014629e-14
+      },
+      "per_class_metrics": [
+        {
+          "fault_class": "HEALTHY_ON_PACE",
+          "support": 50,
+          "baseline_precision": 0.451,
+          "baseline_recall": 0.46,
+          "baseline_f1": 0.4554,
+          "multiagent_precision": 0.8936,
+          "multiagent_recall": 0.84,
+          "multiagent_f1": 0.866,
+          "f1_gain_pp": 41.05
+        },
+        {
+          "fault_class": "BID_FLOOR_SUPPRESSION",
+          "support": 50,
+          "baseline_precision": 0.7667,
+          "baseline_recall": 0.92,
+          "baseline_f1": 0.8364,
+          "multiagent_precision": 0.8065,
+          "multiagent_recall": 1.0,
+          "multiagent_f1": 0.8929,
+          "f1_gain_pp": 5.65
+        },
+        {
+          "fault_class": "PCTR_MODEL_UNDER_CALIBRATION",
+          "support": 50,
+          "baseline_precision": 0.6905,
+          "baseline_recall": 0.58,
+          "baseline_f1": 0.6304,
+          "multiagent_precision": 0.9423,
+          "multiagent_recall": 0.98,
+          "multiagent_f1": 0.9608,
+          "f1_gain_pp": 33.03
+        },
+        {
+          "fault_class": "PACING_BUDGET_THROTTLING",
+          "support": 50,
+          "baseline_precision": 0.7692,
+          "baseline_recall": 1.0,
+          "baseline_f1": 0.8696,
+          "multiagent_precision": 1.0,
+          "multiagent_recall": 0.98,
+          "multiagent_f1": 0.9899,
+          "f1_gain_pp": 12.03
+        },
+        {
+          "fault_class": "INVENTORY_QUALITY_CTR_DECAY",
+          "support": 49,
+          "baseline_precision": 0.3871,
+          "baseline_recall": 0.2449,
+          "baseline_f1": 0.3,
+          "multiagent_precision": 0.9744,
+          "multiagent_recall": 0.7755,
+          "multiagent_f1": 0.8636,
+          "f1_gain_pp": 56.36
+        }
+      ]
+    },
+    "live_unperturbed_holdout_rca": {
+      "flights_evaluated": 249,
+      "root_cause_distribution": {
+        "HEALTHY_ON_PACE": 196,
+        "BID_FLOOR_SUPPRESSION": 34,
+        "PCTR_MODEL_UNDER_CALIBRATION": 14,
+        "PACING_BUDGET_THROTTLING": 0,
+        "INVENTORY_QUALITY_CTR_DECAY": 5
+      },
+      "root_cause_by_exchange": {
+        "1": {
+          "HEALTHY_ON_PACE": 47,
+          "BID_FLOOR_SUPPRESSION": 24,
+          "PCTR_MODEL_UNDER_CALIBRATION": 11,
+          "PACING_BUDGET_THROTTLING": 0,
+          "INVENTORY_QUALITY_CTR_DECAY": 1
+        },
+        "2": {
+          "HEALTHY_ON_PACE": 56,
+          "BID_FLOOR_SUPPRESSION": 9,
+          "PCTR_MODEL_UNDER_CALIBRATION": 2,
+          "PACING_BUDGET_THROTTLING": 0,
+          "INVENTORY_QUALITY_CTR_DECAY": 3
+        },
+        "3": {
+          "HEALTHY_ON_PACE": 93,
+          "BID_FLOOR_SUPPRESSION": 1,
+          "PCTR_MODEL_UNDER_CALIBRATION": 1,
+          "PACING_BUDGET_THROTTLING": 0,
+          "INVENTORY_QUALITY_CTR_DECAY": 1
+        }
+      }
+    },
+    "sql_evidence_parity": {
+      "total_workflow_executions": 498,
+      "verified_numeric_claims": 5478,
+      "total_numeric_claims": 5478,
+      "hallucinated_claims": 0,
+      "sql_evidence_parity_pct": 100.0
+    }
+  },
+  "r_statistical_analysis_and_python_parity": {
+    "r_version": "R version 4.6.1 (2026-06-24)",
+    "parity_checks_total": 254,
+    "parity_checks_passed": 254,
+    "parity_pass_rate_pct": 100.0,
+    "max_abs_diff": 7.506459951400757e-07,
+    "max_rel_diff": 2.816288836756402e-09,
+    "all_parity_checks_passed": true,
+    "headline_r_experiment_findings": {
+      "srm_p_value": 0.9037,
+      "any_email_visit_lift_pp": 6.09,
+      "any_email_visit_relative_lift_pct": 57.35,
+      "any_email_conversion_lift_pp": 0.5,
+      "any_email_conversion_relative_lift_pct": 86.53,
+      "any_email_spend_lift_usd": 0.5968,
+      "any_email_spend_relative_lift_pct": 91.42,
+      "cuped_visit_variance_reduction_pct": 2.76,
+      "interaction_anova_visit_f_stat": 10.2668,
+      "interaction_anova_visit_p_value": 1.3701202509469464e-23,
+      "interaction_anova_conversion_p_value": 0.007333006320889075,
+      "interaction_anova_spend_p_value": 0.016380416974939534,
+      "top_spend_expansion_channel": {
+        "segment": "Multichannel",
+        "spend_lift_usd": 1.1833,
+        "spend_p_value": 0.0004856382071375001,
+        "lift_ratio_vs_phone": 2.99
+      },
+      "top_spend_expansion_tier": {
+        "segment": "High_Spend_350plus",
+        "spend_lift_usd": 1.0471,
+        "spend_p_value": 0.00014793181318150625,
+        "lift_ratio_vs_mid_tier": 2.88
+      },
+      "newbie_vs_retained_spend_lift_ratio": 2.44
+    }
+  }
+}

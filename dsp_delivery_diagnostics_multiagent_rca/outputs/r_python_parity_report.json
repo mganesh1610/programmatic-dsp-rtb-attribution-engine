@@ -1,0 +1,136 @@
+{
+  "rscript_binary": "/opt/homebrew/bin/Rscript",
+  "r_version": "R version 4.6.1 (2026-06-24)",
+  "r_stdout": "R statistical analysis complete: 64000 rows -> /Users/ganesh/.gemini/antigravity/brain/1c40a153-19af-4a67-bc35-7eec667de833/scratch/p_build_dsp_rca/repo/dsp_delivery_diagnostics_multiagent_rca/outputs/r_statistical_results.json",
+  "parity_checks_total": 254,
+  "parity_checks_passed": 254,
+  "parity_pass_rate_pct": 100.0,
+  "max_abs_diff": 7.506459951400757e-07,
+  "max_rel_diff": 2.816288836756402e-09,
+  "all_parity_checks_passed": true,
+  "headline_r_experiment_findings": {
+    "srm_p_value": 0.9037,
+    "any_email_visit_lift_pp": 6.09,
+    "any_email_visit_relative_lift_pct": 57.35,
+    "any_email_conversion_lift_pp": 0.5,
+    "any_email_conversion_relative_lift_pct": 86.53,
+    "any_email_spend_lift_usd": 0.5968,
+    "any_email_spend_relative_lift_pct": 91.42,
+    "cuped_visit_variance_reduction_pct": 2.76,
+    "interaction_anova_visit_f_stat": 10.2668,
+    "interaction_anova_visit_p_value": 1.3701202509469464e-23,
+    "interaction_anova_conversion_p_value": 0.007333006320889075,
+    "interaction_anova_spend_p_value": 0.016380416974939534,
+    "top_spend_expansion_channel": {
+      "segment": "Multichannel",
+      "spend_lift_usd": 1.1833,
+      "spend_p_value": 0.0004856382071375001,
+      "lift_ratio_vs_phone": 2.99
+    },
+    "top_spend_expansion_tier": {
+      "segment": "High_Spend_350plus",
+      "spend_lift_usd": 1.0471,
+      "spend_p_value": 0.00014793181318150625,
+      "lift_ratio_vs_mid_tier": 2.88
+    },
+    "newbie_vs_retained_spend_lift_ratio": 2.44
+  },
+  "sample_comparisons": [
+    {
+      "metric": "srm.chi_square",
+      "r_value": 0.20253125000000002,
+      "python_value": 0.20253125000000002,
+      "abs_diff": 0.0,
+      "rel_diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "srm.p_value",
+      "r_value": 0.9036929575604195,
+      "python_value": 0.9036929575604196,
+      "abs_diff": 1.1102230246251565e-16,
+      "rel_diff": 1.2285400869143418e-16,
+      "passed": true
+    },
+    {
+      "metric": "ab.visit.Any_Email_vs_Control.diff",
+      "r_value": 0.06088195726098464,
+      "python_value": 0.06088195726098464,
+      "abs_diff": 0.0,
+      "rel_diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "ab.visit.Any_Email_vs_Control.se",
+      "r_value": 0.0027772876428053873,
+      "python_value": 0.002777287642805201,
+      "abs_diff": 1.8648277366750676e-16,
+      "rel_diff": 6.714564627491634e-14,
+      "passed": true
+    },
+    {
+      "metric": "ab.visit.Any_Email_vs_Control.t_stat",
+      "r_value": 21.921372609243562,
+      "python_value": 21.921372609245037,
+      "abs_diff": 1.4743761767022079e-12,
+      "rel_diff": 6.725747529515602e-14,
+      "passed": true
+    },
+    {
+      "metric": "ab.visit.Any_Email_vs_Control.p_value",
+      "r_value": 5.093420314035227e-106,
+      "python_value": 5.093420313870922e-106,
+      "abs_diff": 1.6430439346726945e-116,
+      "rel_diff": 1.6430439346726945e-101,
+      "passed": true
+    },
+    {
+      "metric": "ab.visit.Any_Email_vs_Control.ci_low",
+      "r_value": 0.05543844282897631,
+      "python_value": 0.05543844282897668,
+      "abs_diff": 3.7470027081099033e-16,
+      "rel_diff": 6.758852732695104e-15,
+      "passed": true
+    },
+    {
+      "metric": "ab.visit.Any_Email_vs_Control.ci_high",
+      "r_value": 0.06632547169299297,
+      "python_value": 0.06632547169299259,
+      "abs_diff": 3.7470027081099033e-16,
+      "rel_diff": 5.649417354246664e-15,
+      "passed": true
+    },
+    {
+      "metric": "ab.visit.Any_Email_vs_Control.holm_p_value",
+      "r_value": 1.0186840628070453e-105,
+      "python_value": 1.0186840627741844e-105,
+      "abs_diff": 3.286087869345389e-116,
+      "rel_diff": 3.286087869345389e-101,
+      "passed": true
+    },
+    {
+      "metric": "cuped.visit.Any_Email_vs_Control.pre_model_r2",
+      "r_value": 0.027121445925633886,
+      "python_value": 0.02712144592563348,
+      "abs_diff": 4.0592529337857286e-16,
+      "rel_diff": 1.4966948830516142e-14,
+      "passed": true
+    },
+    {
+      "metric": "cuped.visit.Any_Email_vs_Control.theta",
+      "r_value": 0.9999999999998491,
+      "python_value": 0.9999999999999518,
+      "abs_diff": 1.0269562977782698e-13,
+      "rel_diff": 1.0269562977783193e-13,
+      "passed": true
+    },
+    {
+      "metric": "cuped.visit.Any_Email_vs_Control.cuped_diff",
+      "r_value": 0.06065513293201184,
+      "python_value": 0.060655132932011746,
+      "abs_diff": 9.71445146547012e-17,
+      "rel_diff": 1.6015876968498312e-15,
+      "passed": true
+    }
+  ]
+}

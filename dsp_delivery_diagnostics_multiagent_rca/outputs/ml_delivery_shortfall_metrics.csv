@@ -1,0 +1,4 @@
+model,train_flights,test_flights,test_positive_rate,roc_auc,pr_auc,brier_score,ece_10_bins,top_decile_precision,top_decile_capture_lift,top_decile_recall
+CalibratedLogisticRegression,989,989,0.2781,0.8712,0.693,0.1425,0.112,0.8061,2.8991,0.2873
+CalibratedGradientBoosting,989,989,0.2781,0.8695,0.6897,0.141,0.0896,0.7449,2.6789,0.2655
+CalibratedEnsemble,989,989,0.2781,0.8739,0.7114,0.1388,0.0944,0.8265,2.9725,0.2945

@@ -1,0 +1,394 @@
+{
+  "workflow_backend": "langgraph.graph.StateGraph",
+  "live_holdout_flights_evaluated": 249,
+  "root_cause_distribution": {
+    "HEALTHY_ON_PACE": 196,
+    "BID_FLOOR_SUPPRESSION": 34,
+    "PCTR_MODEL_UNDER_CALIBRATION": 14,
+    "PACING_BUDGET_THROTTLING": 0,
+    "INVENTORY_QUALITY_CTR_DECAY": 5
+  },
+  "root_cause_by_exchange": {
+    "1": {
+      "HEALTHY_ON_PACE": 47,
+      "BID_FLOOR_SUPPRESSION": 24,
+      "PCTR_MODEL_UNDER_CALIBRATION": 11,
+      "PACING_BUDGET_THROTTLING": 0,
+      "INVENTORY_QUALITY_CTR_DECAY": 1
+    },
+    "2": {
+      "HEALTHY_ON_PACE": 56,
+      "BID_FLOOR_SUPPRESSION": 9,
+      "PCTR_MODEL_UNDER_CALIBRATION": 2,
+      "PACING_BUDGET_THROTTLING": 0,
+      "INVENTORY_QUALITY_CTR_DECAY": 3
+    },
+    "3": {
+      "HEALTHY_ON_PACE": 93,
+      "BID_FLOOR_SUPPRESSION": 1,
+      "PCTR_MODEL_UNDER_CALIBRATION": 1,
+      "PACING_BUDGET_THROTTLING": 0,
+      "INVENTORY_QUALITY_CTR_DECAY": 1
+    }
+  },
+  "sql_evidence_parity_pct": 100.0,
+  "verified_claims": 2739,
+  "total_claims": 2739,
+  "hallucinated_claims": 0,
+  "top_15_at_risk_flight_diagnoses": [
+    {
+      "flight_id": "LIVE_TEST_EX1_F009",
+      "exchange": 1,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.835667,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.181x of Exchange 1 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX1_F000",
+      "exchange": 1,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.792886,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.209x of Exchange 1 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX2_F008",
+      "exchange": 2,
+      "diagnosed_root_cause": "HEALTHY_ON_PACE",
+      "diagnosis_confidence": 0.597874,
+      "playbook_citation": {
+        "playbook_id": "PB-01",
+        "severity": "LOW",
+        "title": "Healthy Pacing & Calibration \u2014 Maintain Delivery / Test Expansion",
+        "owner": "Programmatic Trading Desk"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_INFLATED_VS_EXCHANGE_BASELINE",
+        "REALIZED_CTR_BELOW_EXPECTED_PCTR"
+      ],
+      "causal_drivers": [
+        "Delivery within Exchange 2 baseline: spend_ratio=0.674x, price_ratio=1.104x, pctr_ratio=2.004x."
+      ],
+      "remediation_recommendations": [
+        "[PB-01] Maintain active linear bidding multiplier and pacing targets.",
+        "[PB-01] Evaluate incremental budget expansion on high-lift multichannel and high-history audience cohorts."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX2_F003",
+      "exchange": 2,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.477315,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.243x of Exchange 2 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX1_F012",
+      "exchange": 1,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.813656,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.207x of Exchange 1 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX3_F092",
+      "exchange": 3,
+      "diagnosed_root_cause": "HEALTHY_ON_PACE",
+      "diagnosis_confidence": 0.548805,
+      "playbook_citation": {
+        "playbook_id": "PB-01",
+        "severity": "LOW",
+        "title": "Healthy Pacing & Calibration \u2014 Maintain Delivery / Test Expansion",
+        "owner": "Programmatic Trading Desk"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_INFLATED_VS_EXCHANGE_BASELINE",
+        "REALIZED_CTR_BELOW_EXPECTED_PCTR"
+      ],
+      "causal_drivers": [
+        "Delivery within Exchange 3 baseline: spend_ratio=0.686x, price_ratio=1.003x, pctr_ratio=2.307x."
+      ],
+      "remediation_recommendations": [
+        "[PB-01] Maintain active linear bidding multiplier and pacing targets.",
+        "[PB-01] Evaluate incremental budget expansion on high-lift multichannel and high-history audience cohorts."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX1_F037",
+      "exchange": 1,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.821753,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.203x of Exchange 1 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX1_F006",
+      "exchange": 1,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.816924,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.201x of Exchange 1 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX2_F020",
+      "exchange": 2,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.72433,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.630x of Exchange 2 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX3_F011",
+      "exchange": 3,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.510677,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.298x of Exchange 3 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX1_F021",
+      "exchange": 1,
+      "diagnosed_root_cause": "BID_FLOOR_SUPPRESSION",
+      "diagnosis_confidence": 0.726731,
+      "playbook_citation": {
+        "playbook_id": "PB-02",
+        "severity": "HIGH",
+        "title": "Supply-Side Reserve / Bid-Floor Suppression Remediation",
+        "owner": "Supply Path Optimization & Yield Engineering"
+      },
+      "anomaly_flags": [
+        "CLEARING_PRICE_ELEVATED_VS_EXCHANGE_BASELINE",
+        "WIN_RATE_COLLAPSE_VS_EXCHANGE_BASELINE",
+        "REALIZED_CTR_BELOW_EXPECTED_PCTR"
+      ],
+      "causal_drivers": [
+        "Exchange 1 clearing price ratio=1.315x (z=+1.84) drove floor_blocked_rate=0.705."
+      ],
+      "remediation_recommendations": [
+        "[PB-02] Audit SSP reserve-floor increases and renegotiate PMP deal floors or ceiling caps.",
+        "[PB-02] Relax bid shading factor on high-value slots and shift constrained spend to lower-floor exchanges."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX2_F009",
+      "exchange": 2,
+      "diagnosed_root_cause": "HEALTHY_ON_PACE",
+      "diagnosis_confidence": 0.6455,
+      "playbook_citation": {
+        "playbook_id": "PB-01",
+        "severity": "LOW",
+        "title": "Healthy Pacing & Calibration \u2014 Maintain Delivery / Test Expansion",
+        "owner": "Programmatic Trading Desk"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_INFLATED_VS_EXCHANGE_BASELINE",
+        "WIN_RATE_COLLAPSE_VS_EXCHANGE_BASELINE",
+        "REALIZED_CTR_BELOW_EXPECTED_PCTR"
+      ],
+      "causal_drivers": [
+        "Delivery within Exchange 2 baseline: spend_ratio=0.719x, price_ratio=1.089x, pctr_ratio=1.558x."
+      ],
+      "remediation_recommendations": [
+        "[PB-01] Maintain active linear bidding multiplier and pacing targets.",
+        "[PB-01] Evaluate incremental budget expansion on high-lift multichannel and high-history audience cohorts."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX1_F015",
+      "exchange": 1,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.789644,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.202x of Exchange 1 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX1_F029",
+      "exchange": 1,
+      "diagnosed_root_cause": "PCTR_MODEL_UNDER_CALIBRATION",
+      "diagnosis_confidence": 0.490438,
+      "playbook_citation": {
+        "playbook_id": "PB-03",
+        "severity": "CRITICAL",
+        "title": "Upstream pCTR Model Deflation / Drift Recalibration",
+        "owner": "RTB Bidding Science & ML Calibration"
+      },
+      "anomaly_flags": [
+        "CLEARING_PRICE_ELEVATED_VS_EXCHANGE_BASELINE",
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Upstream pCTR dropped to 0.219x of Exchange 1 baseline while obs_bid_ratio remained 1.000."
+      ],
+      "remediation_recommendations": [
+        "[PB-03] Trigger immediate Platt/isotonic pCTR recalibration on recent exchange impression logs.",
+        "[PB-03] Apply temporary drift-guarded bid multiplier override until calibrated pCTR parity is restored."
+      ],
+      "sql_parity_verified": true
+    },
+    {
+      "flight_id": "LIVE_TEST_EX1_F060",
+      "exchange": 1,
+      "diagnosed_root_cause": "BID_FLOOR_SUPPRESSION",
+      "diagnosis_confidence": 0.583577,
+      "playbook_citation": {
+        "playbook_id": "PB-02",
+        "severity": "HIGH",
+        "title": "Supply-Side Reserve / Bid-Floor Suppression Remediation",
+        "owner": "Supply Path Optimization & Yield Engineering"
+      },
+      "anomaly_flags": [
+        "CLEARING_PRICE_ELEVATED_VS_EXCHANGE_BASELINE",
+        "UPSTREAM_PCTR_DEFLATED_VS_EXCHANGE_BASELINE",
+        "WIN_RATE_COLLAPSE_VS_EXCHANGE_BASELINE"
+      ],
+      "causal_drivers": [
+        "Exchange 1 clearing price ratio=1.306x (z=+1.79) drove floor_blocked_rate=0.675."
+      ],
+      "remediation_recommendations": [
+        "[PB-02] Audit SSP reserve-floor increases and renegotiate PMP deal floors or ceiling caps.",
+        "[PB-02] Relax bid shading factor on high-value slots and shift constrained spend to lower-floor exchanges."
+      ],
+      "sql_parity_verified": true
+    }
+  ]
+}
