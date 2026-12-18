@@ -1,0 +1,405 @@
+{
+  "module": "live_event_revenue_fan_ltv_bi",
+  "total_verified_public_records": 135338,
+  "datasets": [
+    {
+      "key": "broadway_grosses",
+      "name": "Playbill Weekly Live-Event Box Office & Ticketing Grosses (1985-2020)",
+      "url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/d7649cd9dfa98f74490bc547acd31dac69269d86/data/2020/2020-04-28/grosses.csv",
+      "sha256": "1e383807947d11121737abe21c3b134011b878c5bd8a8cc4c6bc4e7cc7b04e4d",
+      "rows": 47524
+    },
+    {
+      "key": "nfl_attendance",
+      "name": "Pro-Football-Reference Weekly Stadium Attendance (2000-2019)",
+      "url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/408c6efd8a6fa7105c4a6f9be080625ffeeab425/data/2020/2020-02-04/attendance.csv",
+      "sha256": "7577b6ff7a80bd16d6bbac0d4bc9ca87dace64c1a75998206bc9769ec75ba9aa",
+      "rows": 10846
+    },
+    {
+      "key": "nfl_standings",
+      "name": "Pro-Football-Reference Franchise Season Standings (2000-2019)",
+      "url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/408c6efd8a6fa7105c4a6f9be080625ffeeab425/data/2020/2020-02-04/standings.csv",
+      "sha256": "b4aefa9b334cf32239044f0d3372f188c535856f9b4a595b9bb793808e6edf14",
+      "rows": 638
+    },
+    {
+      "key": "uci_online_shoppers",
+      "name": "UCI Online Shoppers Purchasing Intention (GA4-Style Web Sessions)",
+      "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00468/online_shoppers_intention.csv",
+      "sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+      "rows": 12330
+    },
+    {
+      "key": "hillstrom",
+      "name": "Hillstrom MineThatData CRM & Randomized Email Campaign Experiment",
+      "url": "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
+      "sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+      "rows": 64000
+    }
+  ],
+  "bi_semantic_artifacts": {
+    "snowflake_sql": "sql/snowflake_semantic_views.sql",
+    "sqlite_parity_sql": "sql/sqlite_semantic_views.sql",
+    "powerbi_dax_measures": "dax/powerbi_semantic_measures.dax"
+  },
+  "sql_semantic_warehouse_and_governance": {
+    "checks_total": 10,
+    "checks_passed": 10,
+    "pass_rate_pct": 100.0,
+    "dollar_variance_usd": 0.0,
+    "unit_variance_total": 0,
+    "checks": [
+      {
+        "check_name": "ticketing_gross_revenue_parity",
+        "status": "PASS",
+        "variance_usd": 0.0,
+        "raw_total_usd": 27301909230.52,
+        "semantic_total_usd": 27301909230.52
+      },
+      {
+        "check_name": "ticketing_seats_sold_parity",
+        "status": "PASS",
+        "variance_units": 0,
+        "raw_seats": 375128302,
+        "semantic_seats": 375128302
+      },
+      {
+        "check_name": "stadium_standings_join_completeness",
+        "status": "PASS",
+        "expected_seasons": 638,
+        "joined_seasons": 638
+      },
+      {
+        "check_name": "stadium_home_attendance_parity",
+        "status": "PASS",
+        "variance_units": 0,
+        "raw_home_attendance": 344810298,
+        "semantic_home_attendance": 344810298
+      },
+      {
+        "check_name": "ga4_session_and_conversion_parity",
+        "status": "PASS",
+        "session_variance": 0,
+        "conversion_variance": 0
+      },
+      {
+        "check_name": "ga4_rate_domain_contract",
+        "status": "PASS",
+        "violations": 0
+      },
+      {
+        "check_name": "crm_spend_and_conversion_parity",
+        "status": "PASS",
+        "variance_usd": 0.0,
+        "conversion_variance": 0,
+        "raw_spend_usd": 67258.13,
+        "semantic_spend_usd": 67258.13
+      },
+      {
+        "check_name": "crm_randomization_arm_balance",
+        "status": "PASS",
+        "max_share_deviation_from_third": 0.000839
+      },
+      {
+        "check_name": "executive_hub_cross_domain_parity",
+        "status": "PASS",
+        "variance_usd": 0.0
+      },
+      {
+        "check_name": "surrogate_key_pseudonymization",
+        "status": "PASS",
+        "unhashed_key_count": 0
+      }
+    ],
+    "executive_hub_pillars": {
+      "LIVE_EVENT_TICKETING": {
+        "record_count": 47524,
+        "primary_revenue_usd": 27301909230.52,
+        "primary_volume_units": 375128302,
+        "primary_rate_kpi": 0.802753
+      },
+      "STADIUM_SEASON_RETENTION": {
+        "record_count": 638,
+        "primary_revenue_usd": 0.0,
+        "primary_volume_units": 344810298,
+        "primary_rate_kpi": 1.002453
+      },
+      "GA4_WEB_FUNNEL": {
+        "record_count": 12330,
+        "primary_revenue_usd": 0.0,
+        "primary_volume_units": 1908,
+        "primary_rate_kpi": 0.154745
+      },
+      "CRM_CAMPAIGN_LTV": {
+        "record_count": 64000,
+        "primary_revenue_usd": 67258.13,
+        "primary_volume_units": 578,
+        "primary_rate_kpi": 0.009031
+      }
+    },
+    "stadium_renewal_by_prior_playoffs": [
+      {
+        "prior_playoffs_flag": 0,
+        "consecutive_seasons": 376,
+        "weighted_renewal_rate": 0.996532,
+        "mean_renewal_ratio": 0.999226
+      },
+      {
+        "prior_playoffs_flag": 1,
+        "consecutive_seasons": 228,
+        "weighted_renewal_rate": 1.006672,
+        "mean_renewal_ratio": 1.007776
+      }
+    ],
+    "ga4_semantic_funnel_tiers": [
+      {
+        "tier": "Tier_1_High_Intent",
+        "sessions": 1450,
+        "conversions": 1004,
+        "conversion_rate": 0.692414,
+        "engaged_session_rate": 0.993103
+      },
+      {
+        "tier": "Tier_2_Warm_Prospect",
+        "sessions": 1280,
+        "conversions": 534,
+        "conversion_rate": 0.417187,
+        "engaged_session_rate": 0.995313
+      },
+      {
+        "tier": "Tier_3_Engaged_Browser",
+        "sessions": 3978,
+        "conversions": 230,
+        "conversion_rate": 0.057818,
+        "engaged_session_rate": 1.0
+      },
+      {
+        "tier": "Tier_4_Low_Intent_Bounce_Risk",
+        "sessions": 5622,
+        "conversions": 140,
+        "conversion_rate": 0.024902,
+        "engaged_session_rate": 0.731768
+      }
+    ],
+    "crm_semantic_rfm_tiers": [
+      {
+        "tier": "Platinum_VIP",
+        "members": 8078,
+        "avg_historical_spend_usd": 775.19,
+        "avg_campaign_spend_usd": 1.6206,
+        "avg_est_24m_ltv_usd": 1466.37,
+        "conversion_rate": 0.013865
+      },
+      {
+        "tier": "Gold_Core",
+        "members": 18698,
+        "avg_historical_spend_usd": 318.62,
+        "avg_campaign_spend_usd": 1.1691,
+        "avg_est_24m_ltv_usd": 587.22,
+        "conversion_rate": 0.010857
+      },
+      {
+        "tier": "Silver_Growth",
+        "members": 19068,
+        "avg_historical_spend_usd": 131.5,
+        "avg_campaign_spend_usd": 0.7836,
+        "avg_est_24m_ltv_usd": 239.55,
+        "conversion_rate": 0.007027
+      },
+      {
+        "tier": "Developing_Entry",
+        "members": 18156,
+        "avg_historical_spend_usd": 42.22,
+        "avg_campaign_spend_usd": 0.9564,
+        "avg_est_24m_ltv_usd": 76.98,
+        "conversion_rate": 0.007105
+      }
+    ]
+  },
+  "attendance_and_ticket_revenue_forecasting": {
+    "box_office_split": {
+      "train_years": "1985-2016",
+      "validation_tuning_years": "2014-2016",
+      "holdout_test_years": "2017-2020",
+      "train_production_weeks": 37637,
+      "holdout_production_weeks": 4775,
+      "selected_ridge_lambda_revenue": 50.0,
+      "selected_ridge_lambda_seats": 50.0,
+      "validation_mape_revenue_pct": 9.3468,
+      "validation_mape_seats_pct": 6.4366
+    },
+    "ticket_revenue_holdout": {
+      "model_mape_pct": 8.3093,
+      "lag1_baseline_mape_pct": 10.9473,
+      "ma4_baseline_mape_pct": 12.063,
+      "mape_reduction_vs_lag1_pct": 24.1,
+      "mape_reduction_vs_ma4_pct": 31.12,
+      "model_mae_usd": 84634.56,
+      "model_rmse_usd": 140358.36,
+      "model_r2": 0.9515,
+      "lag1_baseline_r2": 0.8959
+    },
+    "attendance_seats_holdout": {
+      "model_mape_pct": 5.2234,
+      "lag1_baseline_mape_pct": 5.9722,
+      "ma4_baseline_mape_pct": 6.0581,
+      "mape_reduction_vs_lag1_pct": 12.54,
+      "mape_reduction_vs_ma4_pct": 13.78,
+      "model_mae_seats": 438.28,
+      "model_rmse_seats": 636.64,
+      "model_r2": 0.9503,
+      "lag1_baseline_r2": 0.9039
+    },
+    "stadium_season_renewal_benchmark": {
+      "consecutive_franchise_seasons_evaluated": 604,
+      "overall_yoy_attendance_renewal_pct": 100.25,
+      "prior_playoff_cohort_renewal_pct": 100.78,
+      "prior_non_playoff_cohort_renewal_pct": 99.92,
+      "playoff_renewal_lift_bps": 85.5
+    }
+  },
+  "fan_cohort_propensity_and_ltv": {
+    "ga4_web_propensity_holdout": {
+      "train_sessions": 9248,
+      "holdout_sessions": 3082,
+      "roc_auc": 0.9154,
+      "brier_score": 0.0719,
+      "log_loss": 0.2405,
+      "overall_conversion_rate_pct": 14.93,
+      "top_decile_conversion_rate_pct": 73.38,
+      "top_decile_lift_multiplier": 4.92,
+      "top_decile_conversion_capture_pct": 49.13,
+      "cohort_tiers": [
+        {
+          "cohort_tier": "Tier_1_Top_Decile_VIP",
+          "records": 308,
+          "mean_predicted_score": 0.7472,
+          "actual_outcome_mean": 0.7338,
+          "lift_vs_overall": 4.92,
+          "avg_aux_metric": 46.45
+        },
+        {
+          "cohort_tier": "Tier_2_Warm_Prospects_D2_D3",
+          "records": 616,
+          "mean_predicted_score": 0.2961,
+          "actual_outcome_mean": 0.2808,
+          "lift_vs_overall": 1.88,
+          "avg_aux_metric": 7.23
+        },
+        {
+          "cohort_tier": "Tier_3_Mid_Funnel_D4_D6",
+          "records": 925,
+          "mean_predicted_score": 0.0507,
+          "actual_outcome_mean": 0.0573,
+          "lift_vs_overall": 0.38,
+          "avg_aux_metric": 0.0
+        },
+        {
+          "cohort_tier": "Tier_4_Low_Intent_D7_D10",
+          "records": 1233,
+          "mean_predicted_score": 0.0172,
+          "actual_outcome_mean": 0.0065,
+          "lift_vs_overall": 0.04,
+          "avg_aux_metric": 0.0
+        }
+      ],
+      "seasonal_q4_holdout_check": {
+        "train_sessions_feb_oct": 7605,
+        "holdout_sessions_nov_dec": 4725,
+        "roc_auc": 0.8011,
+        "top_decile_lift_multiplier": 3.62
+      }
+    },
+    "crm_randomized_campaign_attribution": {
+      "treated_contacts": 42694,
+      "control_contacts": 21306,
+      "visit_rate_abs_lift_pts": 6.09,
+      "visit_rate_rel_lift_pct": 57.35,
+      "visit_z_stat": 21.9214,
+      "visit_p_value": 1.6248e-106,
+      "conversion_rate_abs_lift_pts": 0.495,
+      "conversion_rate_rel_lift_pct": 86.53,
+      "conversion_z_stat": 6.9058,
+      "conversion_p_value": 4.9908e-12,
+      "spend_per_contact_lift_usd": 0.5968,
+      "spend_rel_lift_pct": 91.42,
+      "spend_z_stat": 5.3022,
+      "spend_p_value": 1.1441e-07,
+      "incremental_campaign_revenue_usd": 25479.61,
+      "incremental_revenue_per_1k_sends_usd": 596.8,
+      "assumed_esp_cpm_usd": 3.5,
+      "estimated_delivery_cost_usd": 149.43,
+      "campaign_attribution_roi_pct": 16951.3,
+      "arm_summary": {
+        "Mens E-Mail": {
+          "contacts": 21307,
+          "visit_rate_pct": 18.28,
+          "conversion_rate_pct": 1.253,
+          "spend_per_contact_usd": 1.4226,
+          "total_campaign_spend_usd": 30311.69
+        },
+        "Womens E-Mail": {
+          "contacts": 21387,
+          "visit_rate_pct": 15.14,
+          "conversion_rate_pct": 0.884,
+          "spend_per_contact_usd": 1.0772,
+          "total_campaign_spend_usd": 23038.11
+        },
+        "No E-Mail": {
+          "contacts": 21306,
+          "visit_rate_pct": 10.62,
+          "conversion_rate_pct": 0.573,
+          "spend_per_contact_usd": 0.6528,
+          "total_campaign_spend_usd": 13908.33
+        }
+      }
+    },
+    "crm_propensity_and_fan_ltv_holdout": {
+      "train_members": 44800,
+      "holdout_members": 19200,
+      "visit_roc_auc": 0.6419,
+      "visit_top_decile_lift_multiplier": 1.82,
+      "conversion_roc_auc": 0.6397,
+      "conversion_top_decile_lift_multiplier": 2.24,
+      "hurdle_ltv_overall_spend_usd": 1.01,
+      "hurdle_ltv_top_decile_spend_usd": 2.22,
+      "hurdle_ltv_top_decile_lift_multiplier": 2.2,
+      "hurdle_ltv_top_decile_revenue_capture_pct": 22.0,
+      "cohort_tiers": [
+        {
+          "cohort_tier": "Tier_1_Top_Decile_VIP",
+          "records": 1920,
+          "mean_predicted_score": 1.4869,
+          "actual_outcome_mean": 2.217,
+          "lift_vs_overall": 2.2,
+          "avg_aux_metric": 455.94
+        },
+        {
+          "cohort_tier": "Tier_2_Warm_Prospects_D2_D3",
+          "records": 3840,
+          "mean_predicted_score": 1.0277,
+          "actual_outcome_mean": 1.1898,
+          "lift_vs_overall": 1.18,
+          "avg_aux_metric": 305.23
+        },
+        {
+          "cohort_tier": "Tier_3_Mid_Funnel_D4_D6",
+          "records": 5760,
+          "mean_predicted_score": 0.7309,
+          "actual_outcome_mean": 0.8863,
+          "lift_vs_overall": 0.88,
+          "avg_aux_metric": 221.9
+        },
+        {
+          "cohort_tier": "Tier_4_Low_Intent_D7_D10",
+          "records": 7680,
+          "mean_predicted_score": 0.4262,
+          "actual_outcome_mean": 0.7053,
+          "lift_vs_overall": 0.7,
+          "avg_aux_metric": 171.3
+        }
+      ]
+    }
+  }
+}

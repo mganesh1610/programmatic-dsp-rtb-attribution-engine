@@ -1,0 +1,308 @@
+-- =============================================================================
+-- Power BI Semantic Model Measure Catalog (DAX)
+-- Module: live_event_revenue_fan_ltv_bi
+-- Upstream Semantic Layer: ANALYTICS_SEMANTIC (Snowflake DirectQuery / Import)
+-- Certified KPI Domains:
+--   01_Ticketing_Revenue      | 02_Attendance_Pace      | 03_Season_Renewal
+--   04_Fan_LTV_Cohorts        | 05_Segment_Conversion   | 06_Campaign_Attribution_ROI
+--   07_Data_Governance
+-- =============================================================================
+
+DEFINE
+
+-- -----------------------------------------------------------------------------
+-- 01. TICKETING REVENUE & YIELD MEASURES
+-- -----------------------------------------------------------------------------
+
+MEASURE _Measures[Ticket Revenue] =
+    SUM ( 'sem_ticketing_attendance_pace'[weekly_gross_usd] )
+-- DisplayFolder: 01_Ticketing_Revenue | FormatString: $#,##0
+
+MEASURE _Measures[Ticket Revenue PY] =
+    CALCULATE (
+        [Ticket Revenue],
+        SAMEPERIODLASTYEAR ( 'dim_calendar'[week_date] )
+    )
+-- DisplayFolder: 01_Ticketing_Revenue | FormatString: $#,##0
+
+MEASURE _Measures[Ticket Revenue YoY %] =
+    VAR _curr = [Ticket Revenue]
+    VAR _prev = [Ticket Revenue PY]
+    RETURN
+        DIVIDE ( _curr - _prev, _prev )
+-- DisplayFolder: 01_Ticketing_Revenue | FormatString: +0.0%;-0.0%;0.0%
+
+MEASURE _Measures[Average Ticket Price (ATP)] =
+    DIVIDE (
+        [Ticket Revenue],
+        [Seats Sold]
+    )
+-- DisplayFolder: 01_Ticketing_Revenue | FormatString: $#,##0.00
+
+MEASURE _Measures[Revenue Per Available Seat (RevPAS)] =
+    DIVIDE (
+        [Ticket Revenue],
+        [Available Seat Capacity]
+    )
+-- DisplayFolder: 01_Ticketing_Revenue | FormatString: $#,##0.00
+
+MEASURE _Measures[Forecast Ticket Revenue] =
+    SUM ( 'fact_ticket_demand_forecast'[predicted_weekly_gross_usd] )
+-- DisplayFolder: 01_Ticketing_Revenue | FormatString: $#,##0
+
+MEASURE _Measures[Revenue Pace vs Forecast %] =
+    DIVIDE (
+        [Ticket Revenue] - [Forecast Ticket Revenue],
+        [Forecast Ticket Revenue]
+    )
+-- DisplayFolder: 01_Ticketing_Revenue | FormatString: +0.0%;-0.0%;0.0%
+
+
+-- -----------------------------------------------------------------------------
+-- 02. ATTENDANCE PACE & CAPACITY UTILIZATION MEASURES
+-- -----------------------------------------------------------------------------
+
+MEASURE _Measures[Seats Sold] =
+    SUM ( 'sem_ticketing_attendance_pace'[seats_sold] )
+-- DisplayFolder: 02_Attendance_Pace | FormatString: #,##0
+
+MEASURE _Measures[Available Seat Capacity] =
+    SUM ( 'sem_ticketing_attendance_pace'[available_seat_capacity] )
+-- DisplayFolder: 02_Attendance_Pace | FormatString: #,##0
+
+MEASURE _Measures[Venue Capacity Utilization %] =
+    DIVIDE (
+        [Seats Sold],
+        [Available Seat Capacity]
+    )
+-- DisplayFolder: 02_Attendance_Pace | FormatString: 0.0%
+
+MEASURE _Measures[Attendance Pace] =
+    VAR _actualSeats = [Seats Sold]
+    VAR _trailingBenchmark =
+        SUMX (
+            'sem_ticketing_attendance_pace',
+            DIVIDE (
+                'sem_ticketing_attendance_pace'[trailing_4w_avg_gross_usd],
+                'sem_ticketing_attendance_pace'[avg_ticket_price_usd]
+            )
+        )
+    RETURN
+        DIVIDE ( _actualSeats, _trailingBenchmark )
+-- DisplayFolder: 02_Attendance_Pace | FormatString: 0.0%
+
+MEASURE _Measures[YTD Seats Sold] =
+    CALCULATE (
+        [Seats Sold],
+        DATESYTD ( 'dim_calendar'[week_date] )
+    )
+-- DisplayFolder: 02_Attendance_Pace | FormatString: #,##0
+
+MEASURE _Measures[Stadium Home Attendance] =
+    SUM ( 'sem_stadium_season_renewal'[season_home_attendance] )
+-- DisplayFolder: 02_Attendance_Pace | FormatString: #,##0
+
+
+-- -----------------------------------------------------------------------------
+-- 03. SEASON RENEWAL & RETENTION MEASURES
+-- -----------------------------------------------------------------------------
+
+MEASURE _Measures[Season Renewal Rate] =
+    VAR _validSeasons =
+        FILTER (
+            'sem_stadium_season_renewal',
+            NOT ISBLANK ( 'sem_stadium_season_renewal'[season_attendance_renewal_ratio] )
+        )
+    VAR _currentAttendance =
+        SUMX ( _validSeasons, 'sem_stadium_season_renewal'[season_home_attendance] )
+    VAR _priorAttendance =
+        SUMX ( _validSeasons, 'sem_stadium_season_renewal'[prior_season_home_attendance] )
+    RETURN
+        DIVIDE ( _currentAttendance, _priorAttendance )
+-- DisplayFolder: 03_Season_Renewal | FormatString: 0.0%
+
+MEASURE _Measures[Playoff Cohort Renewal Rate] =
+    CALCULATE (
+        [Season Renewal Rate],
+        'sem_stadium_season_renewal'[prior_season_playoffs_flag] = 1
+    )
+-- DisplayFolder: 03_Season_Renewal | FormatString: 0.0%
+
+MEASURE _Measures[Non-Playoff Cohort Renewal Rate] =
+    CALCULATE (
+        [Season Renewal Rate],
+        'sem_stadium_season_renewal'[prior_season_playoffs_flag] = 0
+    )
+-- DisplayFolder: 03_Season_Renewal | FormatString: 0.0%
+
+MEASURE _Measures[Playoff Renewal Lift (bps)] =
+    ( [Playoff Cohort Renewal Rate] - [Non-Playoff Cohort Renewal Rate] ) * 10000
+-- DisplayFolder: 03_Season_Renewal | FormatString: +#,##0;-#,##0;0
+
+
+-- -----------------------------------------------------------------------------
+-- 04. FAN LIFETIME VALUE (LTV) & COHORT VALUATION MEASURES
+-- -----------------------------------------------------------------------------
+
+MEASURE _Measures[CRM Member Count] =
+    SUM ( 'sem_crm_campaign_attribution_ltv'[member_count] )
+-- DisplayFolder: 04_Fan_LTV_Cohorts | FormatString: #,##0
+
+MEASURE _Measures[Total Historical Member Spend] =
+    SUM ( 'sem_crm_campaign_attribution_ltv'[total_historical_spend_usd] )
+-- DisplayFolder: 04_Fan_LTV_Cohorts | FormatString: $#,##0
+
+MEASURE _Measures[Fan Lifetime Value (LTV)] =
+    VAR _weightedLtvNumerator =
+        SUMX (
+            'sem_crm_campaign_attribution_ltv',
+            'sem_crm_campaign_attribution_ltv'[avg_est_24m_fan_ltv_usd]
+                * 'sem_crm_campaign_attribution_ltv'[member_count]
+        )
+    RETURN
+        DIVIDE ( _weightedLtvNumerator, [CRM Member Count] )
+-- DisplayFolder: 04_Fan_LTV_Cohorts | FormatString: $#,##0.00
+
+MEASURE _Measures[Top-Decile Predicted Fan Spend] =
+    CALCULATE (
+        AVERAGE ( 'fact_crm_propensity_scores'[actual_campaign_spend_usd] ),
+        'fact_crm_propensity_scores'[ltv_propensity_decile] = 1
+    )
+-- DisplayFolder: 04_Fan_LTV_Cohorts | FormatString: $#,##0.00
+
+MEASURE _Measures[Top-Decile Fan LTV Lift (x)] =
+    DIVIDE (
+        [Top-Decile Predicted Fan Spend],
+        AVERAGE ( 'fact_crm_propensity_scores'[actual_campaign_spend_usd] )
+    )
+-- DisplayFolder: 04_Fan_LTV_Cohorts | FormatString: 0.00"x"
+
+MEASURE _Measures[Platinum VIP Member Share %] =
+    DIVIDE (
+        CALCULATE (
+            [CRM Member Count],
+            'sem_crm_campaign_attribution_ltv'[rfm_value_tier] = "Platinum_VIP"
+        ),
+        [CRM Member Count]
+    )
+-- DisplayFolder: 04_Fan_LTV_Cohorts | FormatString: 0.0%
+
+
+-- -----------------------------------------------------------------------------
+-- 05. DIGITAL FUNNEL & SEGMENT CONVERSION MEASURES
+-- -----------------------------------------------------------------------------
+
+MEASURE _Measures[GA4 Sessions] =
+    SUM ( 'sem_ga4_web_conversion_funnel'[session_count] )
+-- DisplayFolder: 05_Segment_Conversion | FormatString: #,##0
+
+MEASURE _Measures[GA4 Converting Sessions] =
+    SUM ( 'sem_ga4_web_conversion_funnel'[converting_sessions] )
+-- DisplayFolder: 05_Segment_Conversion | FormatString: #,##0
+
+MEASURE _Measures[Segment Conversion Rate] =
+    DIVIDE (
+        [GA4 Converting Sessions],
+        [GA4 Sessions]
+    )
+-- DisplayFolder: 05_Segment_Conversion | FormatString: 0.00%
+
+MEASURE _Measures[Engaged Session Rate %] =
+    DIVIDE (
+        SUM ( 'sem_ga4_web_conversion_funnel'[engaged_sessions] ),
+        [GA4 Sessions]
+    )
+-- DisplayFolder: 05_Segment_Conversion | FormatString: 0.0%
+
+MEASURE _Measures[Top-Decile Segment Conversion Rate] =
+    CALCULATE (
+        AVERAGE ( 'fact_ga4_propensity_scores'[revenue_converted] ),
+        'fact_ga4_propensity_scores'[propensity_decile] = 1
+    )
+-- DisplayFolder: 05_Segment_Conversion | FormatString: 0.00%
+
+MEASURE _Measures[Segment Conversion Lift (x)] =
+    DIVIDE (
+        [Top-Decile Segment Conversion Rate],
+        AVERAGE ( 'fact_ga4_propensity_scores'[revenue_converted] )
+    )
+-- DisplayFolder: 05_Segment_Conversion | FormatString: 0.00"x"
+
+
+-- -----------------------------------------------------------------------------
+-- 06. CAMPAIGN ATTRIBUTION & INCREMENTAL ROI MEASURES
+-- -----------------------------------------------------------------------------
+
+MEASURE _Measures[Campaign Attributed Revenue] =
+    CALCULATE (
+        SUM ( 'sem_crm_campaign_attribution_ltv'[total_campaign_spend_usd] ),
+        'sem_crm_campaign_attribution_ltv'[is_email_treated] = 1
+    )
+-- DisplayFolder: 06_Campaign_Attribution_ROI | FormatString: $#,##0.00
+
+MEASURE _Measures[Treated Email Contacts] =
+    CALCULATE (
+        [CRM Member Count],
+        'sem_crm_campaign_attribution_ltv'[is_email_treated] = 1
+    )
+-- DisplayFolder: 06_Campaign_Attribution_ROI | FormatString: #,##0
+
+MEASURE _Measures[Holdout Control Revenue Per Contact] =
+    VAR _ctrlRev =
+        CALCULATE (
+            SUM ( 'sem_crm_campaign_attribution_ltv'[total_campaign_spend_usd] ),
+            'sem_crm_campaign_attribution_ltv'[is_email_treated] = 0
+        )
+    VAR _ctrlContacts =
+        CALCULATE (
+            [CRM Member Count],
+            'sem_crm_campaign_attribution_ltv'[is_email_treated] = 0
+        )
+    RETURN
+        DIVIDE ( _ctrlRev, _ctrlContacts )
+-- DisplayFolder: 06_Campaign_Attribution_ROI | FormatString: $#,##0.00
+
+MEASURE _Measures[Incremental Campaign Revenue] =
+    VAR _treatedRev = [Campaign Attributed Revenue]
+    VAR _expectedControlRev = [Treated Email Contacts] * [Holdout Control Revenue Per Contact]
+    RETURN
+        _treatedRev - _expectedControlRev
+-- DisplayFolder: 06_Campaign_Attribution_ROI | FormatString: $#,##0.00
+
+MEASURE _Measures[Incremental Revenue Per 1K Sends] =
+    DIVIDE (
+        [Incremental Campaign Revenue],
+        [Treated Email Contacts]
+    ) * 1000
+-- DisplayFolder: 06_Campaign_Attribution_ROI | FormatString: $#,##0.00
+
+MEASURE _Measures[Estimated Email Delivery Cost] =
+    -- Standard enterprise ESP / Braze delivery benchmark: $3.50 CPM ($0.0035 per send)
+    [Treated Email Contacts] * 0.0035
+-- DisplayFolder: 06_Campaign_Attribution_ROI | FormatString: $#,##0.00
+
+MEASURE _Measures[Campaign Attribution ROI] =
+    VAR _incRev = [Incremental Campaign Revenue]
+    VAR _cost = [Estimated Email Delivery Cost]
+    RETURN
+        DIVIDE ( _incRev - _cost, _cost )
+-- DisplayFolder: 06_Campaign_Attribution_ROI | FormatString: #,##0.0%
+
+
+-- -----------------------------------------------------------------------------
+-- 07. DATA GOVERNANCE & RECONCILIATION PARITY MEASURES
+-- -----------------------------------------------------------------------------
+
+MEASURE _Measures[Raw vs Semantic Revenue Variance ($)] =
+    ABS (
+        SUM ( 'raw_live_event_box_office'[weekly_gross_usd] )
+            - [Ticket Revenue]
+    )
+-- DisplayFolder: 07_Data_Governance | FormatString: $#,##0.00
+
+MEASURE _Measures[Governance Audit Pass Rate %] =
+    DIVIDE (
+        COUNTROWS ( FILTER ( 'fact_governance_audit', 'fact_governance_audit'[status] = "PASS" ) ),
+        COUNTROWS ( 'fact_governance_audit' )
+    )
+-- DisplayFolder: 07_Data_Governance | FormatString: 0.0%
