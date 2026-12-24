@@ -1,0 +1,156 @@
+{
+  "metadata": {
+    "spec_version": "1.0.0",
+    "tool": "Apache Superset",
+    "warehouse": "Amazon Redshift",
+    "database_engine": "redshift+psycopg2",
+    "schema": "analytics_fintech",
+    "dbt_project": "fintech_lifecycle_redshift_dbt_analytics",
+    "dashboard_title": "FinTech Acquisition Funnel, Lifecycle Retention & Unit Economics"
+  },
+  "datasets": [
+    {
+      "table_name": "mart_acquisition_ltv_cohorts",
+      "schema": "analytics_fintech",
+      "sql": "SELECT * FROM analytics_fintech.mart_acquisition_ltv_cohorts",
+      "metrics": [
+        {
+          "metric_name": "total_reached_users",
+          "expression": "SUM(reached_users)",
+          "verbose_name": "Reached Users"
+        },
+        {
+          "metric_name": "total_subscribers",
+          "expression": "SUM(subscribers)",
+          "verbose_name": "Subscribers"
+        },
+        {
+          "metric_name": "subscription_cvr_pct",
+          "expression": "100.0 * SUM(subscribers) / NULLIF(SUM(reached_users), 0)",
+          "verbose_name": "Subscription CVR (%)"
+        },
+        {
+          "metric_name": "retention_rate_pct",
+          "expression": "100.0 * SUM(retained_subscribers) / NULLIF(SUM(subscribers), 0)",
+          "verbose_name": "Active Retention Rate (%)"
+        },
+        {
+          "metric_name": "subscriber_cac_usd",
+          "expression": "SUM(total_acquisition_spend_usd) / NULLIF(SUM(subscribers), 0)",
+          "verbose_name": "Subscriber CAC ($)"
+        },
+        {
+          "metric_name": "avg_12m_ltv_usd",
+          "expression": "SUM(total_12m_ltv_usd) / NULLIF(SUM(subscribers), 0)",
+          "verbose_name": "12M Projected LTV ($)"
+        },
+        {
+          "metric_name": "ltv_to_cac_ratio",
+          "expression": "(SUM(total_12m_ltv_usd) / NULLIF(SUM(subscribers), 0)) / NULLIF(SUM(total_acquisition_spend_usd) / NULLIF(SUM(subscribers), 0), 0)",
+          "verbose_name": "LTV : CAC Ratio"
+        },
+        {
+          "metric_name": "suppression_rate_pct",
+          "expression": "100.0 * SUM(suppressed_users) / NULLIF(SUM(reached_users), 0)",
+          "verbose_name": "Opt-Out / Suppression Rate (%)"
+        }
+      ]
+    },
+    {
+      "table_name": "mart_audience_segments",
+      "schema": "analytics_fintech",
+      "sql": "SELECT * FROM analytics_fintech.mart_audience_segments WHERE is_suppression_eligible = 1",
+      "metrics": [
+        {
+          "metric_name": "eligible_segment_users",
+          "expression": "SUM(segment_size)",
+          "verbose_name": "Eligible Segment Size"
+        },
+        {
+          "metric_name": "segment_ltv_to_cac",
+          "expression": "AVG(ltv_to_cac_ratio)",
+          "verbose_name": "Segment LTV:CAC"
+        }
+      ]
+    }
+  ],
+  "native_filters": [
+    {
+      "id": "FILTER_CHANNEL_GROUP",
+      "name": "Channel Group",
+      "column": "channel_group",
+      "dataset": "mart_acquisition_ltv_cohorts",
+      "default_values": ["mobile_push_sms", "outbound_voice", "organic_in_app"]
+    },
+    {
+      "id": "FILTER_COHORT_TYPE",
+      "name": "Lifecycle Cohort Type",
+      "column": "lifecycle_cohort_type",
+      "dataset": "mart_acquisition_ltv_cohorts",
+      "default_values": ["repeat_lifecycle_cohort", "fresh_acquisition_cohort"]
+    },
+    {
+      "id": "FILTER_COHORT_MONTH",
+      "name": "Cohort Month Index",
+      "column": "cohort_month_idx",
+      "dataset": "mart_acquisition_ltv_cohorts"
+    }
+  ],
+  "charts": [
+    {
+      "chart_id": "kpi_subscriber_cac",
+      "viz_type": "big_number_total",
+      "slice_name": "Blended Subscriber CAC ($)",
+      "dataset": "mart_acquisition_ltv_cohorts",
+      "metric": "subscriber_cac_usd",
+      "number_format": "$,.2f"
+    },
+    {
+      "chart_id": "kpi_ltv_to_cac",
+      "viz_type": "big_number_total",
+      "slice_name": "Blended 12M LTV:CAC",
+      "dataset": "mart_acquisition_ltv_cohorts",
+      "metric": "ltv_to_cac_ratio",
+      "number_format": ".2f"
+    },
+    {
+      "chart_id": "channel_funnel_conversion_bar",
+      "viz_type": "echarts_timeseries_bar",
+      "slice_name": "Acquisition Funnel & Conversion by Channel",
+      "dataset": "mart_acquisition_ltv_cohorts",
+      "groupby": ["channel_group"],
+      "metrics": ["total_reached_users", "total_subscribers", "subscription_cvr_pct"]
+    },
+    {
+      "chart_id": "monthly_cohort_cvr_cac_trend",
+      "viz_type": "echarts_timeseries_line",
+      "slice_name": "Monthly Cohort Conversion & Subscriber CAC Trend",
+      "dataset": "mart_acquisition_ltv_cohorts",
+      "x_axis": "cohort_month_idx",
+      "groupby": ["channel_group"],
+      "metrics": ["subscription_cvr_pct", "subscriber_cac_usd"]
+    },
+    {
+      "chart_id": "audience_segment_unit_economics_table",
+      "viz_type": "table",
+      "slice_name": "Suppression-Compliant Audience Segments & LTV:CAC",
+      "dataset": "mart_audience_segments",
+      "columns": [
+        "audience_segment",
+        "segment_size",
+        "subscription_cvr_pct",
+        "retention_rate_pct",
+        "subscriber_cac_usd",
+        "avg_12m_ltv_usd",
+        "ltv_to_cac_ratio"
+      ]
+    },
+    {
+      "chart_id": "traffic_anomaly_alert_table",
+      "viz_type": "table",
+      "slice_name": "Daily Traffic & Conversion Anomaly Monitor (Z-Score & MAD)",
+      "dataset": "mart_acquisition_ltv_cohorts",
+      "description": "Monitors daily outreach spikes (|z| >= 2.5) and abnormal conversion bursts across campaign cohorts."
+    }
+  ]
+}

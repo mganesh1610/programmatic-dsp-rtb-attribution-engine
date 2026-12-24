@@ -1,0 +1,37 @@
+name: 'fintech_lifecycle_redshift_dbt_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'fintech_redshift_analytics'
+
+model-paths: ["dbt_models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  fatigue_contact_cap: 10
+  engaged_duration_sec: 180
+  horizon_months: 12
+  monthly_base_subscription_usd: 12.0
+  monthly_balance_spread_bps: 15.0
+
+models:
+  fintech_lifecycle_redshift_dbt_analytics:
+    +schema: analytics_fintech
+    stg_fintech_campaigns:
+      +materialized: view
+    mart_acquisition_ltv_cohorts:
+      +materialized: table
+      +dist: channel_group
+      +sort: ["cohort_month_idx", "channel_group"]
+    mart_audience_segments:
+      +materialized: table
+      +dist: audience_segment
+      +sort: ["is_suppression_eligible", "audience_segment"]

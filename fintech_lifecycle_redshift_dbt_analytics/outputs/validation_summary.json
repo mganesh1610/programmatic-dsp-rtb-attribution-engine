@@ -1,0 +1,516 @@
+{
+  "dataset": {
+    "key": "uci_bank_marketing",
+    "name": "UCI Bank Marketing Full Campaign Dataset (bank-full.csv)",
+    "url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip",
+    "sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+    "rows": 45211
+  },
+  "warehouse_and_dbt": {
+    "target_warehouse": "Amazon Redshift",
+    "dbt_models": [
+      "stg_fintech_campaigns",
+      "mart_acquisition_ltv_cohorts",
+      "mart_audience_segments"
+    ],
+    "cohort_mart_rows": 69,
+    "audience_segment_count": 6,
+    "weekly_summary_rows": 136,
+    "qa_gate": {
+      "total_checks": 10,
+      "passed_checks": 10,
+      "pass_rate_pct": 100.0,
+      "all_passed": true,
+      "checks": [
+        {
+          "name": "sqlite_pragma_integrity",
+          "passed": true,
+          "detail": "integrity_check=ok"
+        },
+        {
+          "name": "cross_layer_row_reconciliation",
+          "passed": true,
+          "detail": "raw=45211, stg=45211, cohorts=45211, segments=45211"
+        },
+        {
+          "name": "unique_subscriber_key_stg",
+          "passed": true,
+          "detail": "duplicate_keys=0"
+        },
+        {
+          "name": "not_null_core_columns",
+          "passed": true,
+          "detail": "null_violations=0"
+        },
+        {
+          "name": "accepted_values_channel_group",
+          "passed": true,
+          "detail": "invalid_channels=0"
+        },
+        {
+          "name": "accepted_values_holdout_arm",
+          "passed": true,
+          "detail": "invalid_arms=0"
+        },
+        {
+          "name": "opt_out_suppression_compliance",
+          "passed": true,
+          "detail": "suppressed_leaks=0"
+        },
+        {
+          "name": "audience_segment_suppression_gate",
+          "passed": true,
+          "detail": "non_compliant_active_segments=0"
+        },
+        {
+          "name": "nullif_zero_denominator_safety",
+          "passed": true,
+          "detail": "nullif_result=None"
+        },
+        {
+          "name": "subscriber_count_reconciliation",
+          "passed": true,
+          "detail": "stg_subscribers=5289, mart_subscribers=5289"
+        }
+      ]
+    }
+  },
+  "overall_funnel_unit_economics": {
+    "total_reached": 45211,
+    "total_eligible": 43233,
+    "total_suppressed": 1978,
+    "total_engaged": 22674,
+    "total_subscribers": 5289,
+    "total_retained": 4770,
+    "total_early_churned": 519,
+    "total_spend_usd": 230138.8,
+    "total_12m_ltv_usd": 772682.54,
+    "blended_cvr_pct": 11.7,
+    "blended_retention_pct": 90.19,
+    "blended_cac_usd": 43.51,
+    "blended_12m_ltv_usd": 146.09,
+    "blended_ltv_to_cac_ratio": 3.36
+  },
+  "channel_funnel_unit_economics": [
+    {
+      "channel_group": "mobile_push_sms",
+      "reached_users": 29285,
+      "eligible_users": 28139,
+      "suppressed_users": 1146,
+      "engaged_users": 14952,
+      "subscribers": 4369,
+      "retained_subscribers": 3950,
+      "early_churned_subscribers": 419,
+      "total_spend_usd": 145743.0,
+      "total_12m_ltv_usd": 638281.28,
+      "engagement_rate_pct": 51.06,
+      "subscription_cvr_pct": 14.92,
+      "retention_rate_pct": 90.41,
+      "early_churn_rate_pct": 9.59,
+      "subscriber_cac_usd": 33.36,
+      "avg_12m_ltv_usd": 146.09,
+      "ltv_to_cac_ratio": 4.38
+    },
+    {
+      "channel_group": "organic_in_app",
+      "reached_users": 13020,
+      "eligible_users": 12336,
+      "suppressed_users": 684,
+      "engaged_users": 6455,
+      "subscribers": 530,
+      "retained_subscribers": 454,
+      "early_churned_subscribers": 76,
+      "total_spend_usd": 39922.3,
+      "total_12m_ltv_usd": 70733.88,
+      "engagement_rate_pct": 49.58,
+      "subscription_cvr_pct": 4.07,
+      "retention_rate_pct": 85.66,
+      "early_churn_rate_pct": 14.34,
+      "subscriber_cac_usd": 75.33,
+      "avg_12m_ltv_usd": 133.46,
+      "ltv_to_cac_ratio": 1.77
+    },
+    {
+      "channel_group": "outbound_voice",
+      "reached_users": 2906,
+      "eligible_users": 2758,
+      "suppressed_users": 148,
+      "engaged_users": 1267,
+      "subscribers": 390,
+      "retained_subscribers": 366,
+      "early_churned_subscribers": 24,
+      "total_spend_usd": 44473.5,
+      "total_12m_ltv_usd": 63667.39,
+      "engagement_rate_pct": 43.6,
+      "subscription_cvr_pct": 13.42,
+      "retention_rate_pct": 93.85,
+      "early_churn_rate_pct": 6.15,
+      "subscriber_cac_usd": 114.03,
+      "avg_12m_ltv_usd": 163.25,
+      "ltv_to_cac_ratio": 1.43
+    }
+  ],
+  "audience_segments": [
+    {
+      "audience_segment": "Standard_InApp_Nurture",
+      "is_suppression_eligible": 1,
+      "segment_size": 19716,
+      "engaged_users": 2000,
+      "subscribers": 2261,
+      "retained_subscribers": 1850,
+      "avg_balance_usd": 983.24,
+      "avg_touches": 2.51,
+      "subscription_cvr_pct": 11.47,
+      "retention_rate_pct": 81.82,
+      "subscriber_cac_usd": 40.84,
+      "avg_12m_ltv_usd": 111.42,
+      "ltv_to_cac_ratio": 2.73
+    },
+    {
+      "audience_segment": "Engaged_NonSubscriber_Retarget",
+      "is_suppression_eligible": 1,
+      "segment_size": 14882,
+      "engaged_users": 14882,
+      "subscribers": 0,
+      "retained_subscribers": 0,
+      "avg_balance_usd": 1049.18,
+      "avg_touches": 2.26,
+      "subscription_cvr_pct": 0.0,
+      "retention_rate_pct": null,
+      "subscriber_cac_usd": null,
+      "avg_12m_ltv_usd": null,
+      "ltv_to_cac_ratio": null
+    },
+    {
+      "audience_segment": "Mobile_First_Prime_Prospects",
+      "is_suppression_eligible": 1,
+      "segment_size": 5709,
+      "engaged_users": 2809,
+      "subscribers": 534,
+      "retained_subscribers": 534,
+      "avg_balance_usd": 2819.81,
+      "avg_touches": 2.48,
+      "subscription_cvr_pct": 9.35,
+      "retention_rate_pct": 100.0,
+      "subscriber_cac_usd": 49.01,
+      "avg_12m_ltv_usd": 142.99,
+      "ltv_to_cac_ratio": 2.92
+    },
+    {
+      "audience_segment": "Suppressed_OptOut_Excluded",
+      "is_suppression_eligible": 0,
+      "segment_size": 1978,
+      "engaged_users": 685,
+      "subscribers": 99,
+      "retained_subscribers": 39,
+      "avg_balance_usd": 637.67,
+      "avg_touches": 11.18,
+      "subscription_cvr_pct": 5.01,
+      "retention_rate_pct": 39.39,
+      "subscriber_cac_usd": 412.16,
+      "avg_12m_ltv_usd": 75.61,
+      "ltv_to_cac_ratio": 0.18
+    },
+    {
+      "audience_segment": "High_Balance_Retained_VIP",
+      "is_suppression_eligible": 1,
+      "segment_size": 1767,
+      "engaged_users": 1512,
+      "subscribers": 1767,
+      "retained_subscribers": 1767,
+      "avg_balance_usd": 4498.18,
+      "avg_touches": 2.03,
+      "subscription_cvr_pct": 100.0,
+      "retention_rate_pct": 100.0,
+      "subscriber_cac_usd": 4.29,
+      "avg_12m_ltv_usd": 202.23,
+      "ltv_to_cac_ratio": 47.19
+    },
+    {
+      "audience_segment": "Repeat_Responder_Winback",
+      "is_suppression_eligible": 1,
+      "segment_size": 1159,
+      "engaged_users": 786,
+      "subscribers": 628,
+      "retained_subscribers": 580,
+      "avg_balance_usd": 1106.29,
+      "avg_touches": 1.8,
+      "subscription_cvr_pct": 54.18,
+      "retention_rate_pct": 92.36,
+      "subscriber_cac_usd": 6.81,
+      "avg_12m_ltv_usd": 126.74,
+      "ltv_to_cac_ratio": 18.62
+    }
+  ],
+  "ab_holdout_experiments": {
+    "power_analysis": {
+      "alpha": 0.05,
+      "target_power": 0.8,
+      "baseline_eligible_cvr_pct": 12.0,
+      "mde_pp": 1.5,
+      "required_sample_per_arm": 7763,
+      "available_eligible_population": 43233,
+      "power_sufficient": true
+    },
+    "holdout_80_20_srm_check": {
+      "eligible_records": 43233,
+      "holdout_control_n": 8674,
+      "treatment_n": 34559,
+      "holdout_share_pct": 20.06,
+      "srm_chi2": 0.1085,
+      "srm_p_value": 0.7418,
+      "srm_passed": true,
+      "covariate_balance": {
+        "holdout_control_age_mean": 41.25,
+        "treatment_age_mean": 40.9,
+        "holdout_control_balance_mean": 1430.69,
+        "treatment_balance_mean": 1386.57,
+        "holdout_control_housing_pct": 56.28,
+        "treatment_housing_pct": 55.6
+      }
+    },
+    "repeat_lifecycle_vs_fresh_acquisition": {
+      "n_treatment": 8257,
+      "k_treatment": 1905,
+      "rate_treatment_pct": 23.0713,
+      "n_control": 36954,
+      "k_control": 3384,
+      "rate_control_pct": 9.1573,
+      "absolute_lift_pp": 13.914,
+      "relative_lift_pct": 151.94,
+      "z_stat": 35.565,
+      "p_value": 4.868264925585361e-277,
+      "ci_95_pp": [
+        12.9589,
+        14.8691
+      ],
+      "guardrails": {
+        "repeat_fatigue_breach_pct": 0.29,
+        "fresh_fatigue_breach_pct": 3.17,
+        "repeat_default_pct": 0.69,
+        "fresh_default_pct": 2.05
+      }
+    },
+    "mobile_push_vs_organic_in_app": {
+      "n_treatment": 29285,
+      "k_treatment": 4369,
+      "rate_treatment_pct": 14.9189,
+      "n_control": 13020,
+      "k_control": 530,
+      "rate_control_pct": 4.0707,
+      "absolute_lift_pp": 10.8482,
+      "relative_lift_pct": 266.5,
+      "z_stat": 32.1854,
+      "p_value": 2.825335337735669e-227,
+      "ci_95_pp": [
+        10.3175,
+        11.379
+      ]
+    }
+  },
+  "anomaly_and_fraud_detection": {
+    "distinct_daily_cohorts": 318,
+    "daily_volume_mean": 142.17,
+    "daily_volume_stdev": 214.32,
+    "daily_volume_median": 29.0,
+    "daily_cvr_mean_n30": 20.96,
+    "daily_cvr_stdev_n30": 19.64,
+    "traffic_spike_days": 12,
+    "conversion_anomaly_days": 10,
+    "total_anomalous_cohorts": 22,
+    "record_level_risk_audit": {
+      "fatigue_cap_breaches": 1196,
+      "credit_default_accounts": 815,
+      "suspicious_high_touch_zero_balance": 12
+    },
+    "top_anomalies": [
+      {
+        "cohort_date": "may-15",
+        "cohort_month_idx": 5,
+        "outreach_count": 1126,
+        "subscribers": 84,
+        "cvr_pct": 7.46,
+        "suppressed_count": 35,
+        "volume_z_score": 4.59,
+        "modified_z_mad": 33.63,
+        "cvr_z_score": -0.69,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "may-14",
+        "cohort_month_idx": 5,
+        "outreach_count": 1011,
+        "subscribers": 72,
+        "cvr_pct": 7.12,
+        "suppressed_count": 26,
+        "volume_z_score": 4.05,
+        "modified_z_mad": 30.11,
+        "cvr_z_score": -0.7,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "may-13",
+        "cohort_month_idx": 5,
+        "outreach_count": 1002,
+        "subscribers": 85,
+        "cvr_pct": 8.48,
+        "suppressed_count": 22,
+        "volume_z_score": 4.01,
+        "modified_z_mad": 29.83,
+        "cvr_z_score": -0.64,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "may-07",
+        "cohort_month_idx": 5,
+        "outreach_count": 891,
+        "subscribers": 44,
+        "cvr_pct": 4.94,
+        "suppressed_count": 23,
+        "volume_z_score": 3.49,
+        "modified_z_mad": 26.43,
+        "cvr_z_score": -0.82,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "may-08",
+        "cohort_month_idx": 5,
+        "outreach_count": 841,
+        "subscribers": 34,
+        "cvr_pct": 4.04,
+        "suppressed_count": 14,
+        "volume_z_score": 3.26,
+        "modified_z_mad": 24.9,
+        "cvr_z_score": -0.86,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "nov-21",
+        "cohort_month_idx": 11,
+        "outreach_count": 825,
+        "subscribers": 63,
+        "cvr_pct": 7.64,
+        "suppressed_count": 25,
+        "volume_z_score": 3.19,
+        "modified_z_mad": 24.4,
+        "cvr_z_score": -0.68,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "may-06",
+        "cohort_month_idx": 5,
+        "outreach_count": 820,
+        "subscribers": 43,
+        "cvr_pct": 5.24,
+        "suppressed_count": 26,
+        "volume_z_score": 3.16,
+        "modified_z_mad": 24.25,
+        "cvr_z_score": -0.8,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "may-12",
+        "cohort_month_idx": 5,
+        "outreach_count": 793,
+        "subscribers": 59,
+        "cvr_pct": 7.44,
+        "suppressed_count": 18,
+        "volume_z_score": 3.04,
+        "modified_z_mad": 23.42,
+        "cvr_z_score": -0.69,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "nov-20",
+        "cohort_month_idx": 11,
+        "outreach_count": 751,
+        "subscribers": 51,
+        "cvr_pct": 6.79,
+        "suppressed_count": 11,
+        "volume_z_score": 2.84,
+        "modified_z_mad": 22.14,
+        "cvr_z_score": -0.72,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "nov-18",
+        "cohort_month_idx": 11,
+        "outreach_count": 709,
+        "subscribers": 24,
+        "cvr_pct": 3.39,
+        "suppressed_count": 22,
+        "volume_z_score": 2.64,
+        "modified_z_mad": 20.85,
+        "cvr_z_score": -0.89,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "may-05",
+        "cohort_month_idx": 5,
+        "outreach_count": 704,
+        "subscribers": 32,
+        "cvr_pct": 4.55,
+        "suppressed_count": 6,
+        "volume_z_score": 2.62,
+        "modified_z_mad": 20.69,
+        "cvr_z_score": -0.84,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "nov-19",
+        "cohort_month_idx": 11,
+        "outreach_count": 694,
+        "subscribers": 36,
+        "cvr_pct": 5.19,
+        "suppressed_count": 18,
+        "volume_z_score": 2.57,
+        "modified_z_mad": 20.39,
+        "cvr_z_score": -0.8,
+        "anomaly_type": "traffic_spike"
+      },
+      {
+        "cohort_date": "feb-12",
+        "cohort_month_idx": 2,
+        "outreach_count": 30,
+        "subscribers": 21,
+        "cvr_pct": 70.0,
+        "suppressed_count": 0,
+        "volume_z_score": -0.52,
+        "modified_z_mad": 0.03,
+        "cvr_z_score": 2.5,
+        "anomaly_type": "conversion_rate_burst"
+      },
+      {
+        "cohort_date": "sep-15",
+        "cohort_month_idx": 9,
+        "outreach_count": 32,
+        "subscribers": 23,
+        "cvr_pct": 71.88,
+        "suppressed_count": 0,
+        "volume_z_score": -0.51,
+        "modified_z_mad": 0.09,
+        "cvr_z_score": 2.59,
+        "anomaly_type": "conversion_rate_burst"
+      },
+      {
+        "cohort_date": "sep-16",
+        "cohort_month_idx": 9,
+        "outreach_count": 32,
+        "subscribers": 20,
+        "cvr_pct": 62.5,
+        "suppressed_count": 0,
+        "volume_z_score": -0.51,
+        "modified_z_mad": 0.09,
+        "cvr_z_score": 2.12,
+        "anomaly_type": "conversion_rate_burst"
+      }
+    ]
+  },
+  "superset_spec_valid": true,
+  "exports": {
+    "weekly_marketing_summary_csv": "/Users/ganesh/.gemini/antigravity/brain/cc4fc28f-2d7a-4f64-bd45-deeed1ff1ea4/scratch/p_build_fintech_lifecycle/fintech_lifecycle_redshift_dbt_analytics/outputs/weekly_marketing_summary.csv",
+    "weekly_marketing_summary_xlsx": "/Users/ganesh/.gemini/antigravity/brain/cc4fc28f-2d7a-4f64-bd45-deeed1ff1ea4/scratch/p_build_fintech_lifecycle/fintech_lifecycle_redshift_dbt_analytics/outputs/weekly_marketing_summary.xlsx",
+    "mart_acquisition_ltv_cohorts_csv": "/Users/ganesh/.gemini/antigravity/brain/cc4fc28f-2d7a-4f64-bd45-deeed1ff1ea4/scratch/p_build_fintech_lifecycle/fintech_lifecycle_redshift_dbt_analytics/outputs/mart_acquisition_ltv_cohorts.csv",
+    "mart_audience_segments_csv": "/Users/ganesh/.gemini/antigravity/brain/cc4fc28f-2d7a-4f64-bd45-deeed1ff1ea4/scratch/p_build_fintech_lifecycle/fintech_lifecycle_redshift_dbt_analytics/outputs/mart_audience_segments.csv"
+  }
+}

@@ -1,0 +1,91 @@
+version: 2
+
+sources:
+  - name: raw_fintech
+    schema: raw_fintech
+    description: "Amazon Redshift raw ingestion tables for financial-services lifecycle marketing."
+    tables:
+      - name: raw_bank_campaign_events
+        description: "45,211 verified financial-services direct campaign outreach records."
+        columns:
+          - name: subscriber_key
+            tests:
+              - unique
+              - not_null
+          - name: campaign_event_hash
+            tests:
+              - not_null
+          - name: contact_channel
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['cellular', 'telephone', 'unknown']
+          - name: subscribed_flag
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['yes', 'no']
+      - name: opt_out_suppression_registry
+        description: "Compliance opt-out, credit-default, and contact fatigue suppression registry."
+        columns:
+          - name: subscriber_key
+            tests:
+              - unique
+              - not_null
+
+models:
+  - name: stg_fintech_campaigns
+    description: "Deduplicated Redshift staging view normalizing channels, lifecycle flags, opt-out suppression QA, and NULLIF-safe unit economics."
+    columns:
+      - name: subscriber_key
+        tests:
+          - unique
+          - not_null
+      - name: channel_group
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['mobile_push_sms', 'outbound_voice', 'organic_in_app']
+      - name: is_suppressed
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: is_suppression_eligible
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: holdout_arm
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['holdout_control', 'treatment_lifecycle']
+
+  - name: mart_acquisition_ltv_cohorts
+    description: "Monthly channel and lifecycle cohort gold mart computing funnel conversion, Subscriber CAC, retention, churn, and 12-month LTV."
+    columns:
+      - name: cohort_month_idx
+        tests:
+          - not_null
+      - name: channel_group
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['mobile_push_sms', 'outbound_voice', 'organic_in_app']
+      - name: reached_users
+        tests:
+          - not_null
+      - name: subscriber_cac_usd
+        description: "NULLIF-safe acquisition spend per subscriber."
+
+  - name: mart_audience_segments
+    description: "Reusable SQL audience segmentation mart enforcing opt-out/suppression compliance."
+    columns:
+      - name: audience_segment
+        tests:
+          - unique
+          - not_null
+      - name: segment_size
+        tests:
+          - not_null
