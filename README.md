@@ -1,14 +1,23 @@
 # Programmatic DSP Bid Shading & Omnichannel Attribution Engine
 
-## Reproducible public-data module
+Reproducible public-data AdTech, programmatic auction optimization, multi-touch attribution, and campaign experimentation suite built with **Python, SQL, BigQuery, dbt, LookML, Power BI, and Tableau**.
 
-[Campaign Experiment Analytics](campaign_experiments/README.md) adds a 64,000-customer randomized email evaluation with intent-to-treat SQL, conversion intervals, Holm adjustment, and ROI modeling.
+## Quick Start
 
-[Public auction replay and diagnostics](public_replay/README.md) provides a pinned 200,000-record iPinYou sample, schema validation, SQLite/SQL diagnostics, training-only parameter selection and holdout evaluation. In the executed 100,000-record test replay, the selected linear policy retained 45 clicks versus a constant-bid baseline while lowering replay cost per click by 31.6%. See the complete [machine-readable results](public_replay/results/validation_summary.json).
+```bash
+python3 src/dsp_rtb_attribution_pipeline.py
+```
 
-[Stochastic budget pacing & pCTR calibration](stochastic_pacing_calibration/README.md) recalibrates the sample's upstream pCTR on TRAIN (ECE -28.7%, log loss -10.0% on TEST; AUC 0.73, 4.6x top-decile click lift) and simulates 1,000 Poisson/lognormal traffic days, where a feedback bid-multiplier controller lifted clicks 16.5% at 8.1% lower CPC and cut early budget exhaustion from 31.7% of days to zero versus greedy bidding.
+## Reproducible Public-Data Modules
 
-End-to-end programmatic advertising technology, RTB bid optimization, multi-touch attribution, DMP/CDP audience segmentation, and trading-desk analytics suite built with **Python, SQL (`SQL Joins & CTEs`), BigQuery, Power BI, Looker Studio, and Tableau**.
+| Module | Public Dataset / Scope | Key Output |
+| :--- | :--- | :--- |
+| [Public Auction Replay & Diagnostics](public_replay/README.md) | Pinned 200K-record iPinYou RTB auction sample (100K holdout replay) | Linear shading policy lowered replay CPC by **31.6%** ([validation_summary.json](public_replay/results/validation_summary.json)) |
+| [Stochastic Pacing & pCTR Calibration](stochastic_pacing_calibration/README.md) | iPinYou pCTR calibration + 1,000-day traffic simulation | **-28.7% ECE**, **+16.5% clicks** at **-8.1% CPC**, early budget exhaustion **31.7% -> 0%** |
+| [Campaign Experiment Analytics](campaign_experiments/README.md) | 64K-customer Hillstrom randomized email dataset | Intent-to-treat SQL, Holm-adjusted conversion intervals, and ROI modeling |
+| [Core RTB, Attribution & Pacing Pipeline](src/dsp_rtb_attribution_pipeline.py) | First-price bid shading, Shapley/Markov MTA, DMP/CDP pacing & verification QA | Validated summaries in `outputs/` and SQL queries in `sql/` |
+
+*Additional domain sub-modules in this repo cover [dbt AdTech Experimentation](dbt_adtech_product_experimentation/), [DSP Delivery Multi-Agent RCA](dsp_delivery_diagnostics_multiagent_rca/), [LookML Omnichannel ROI Mart](lookml_omnichannel_roi_mart/), [Live-Event Revenue & Fan LTV BI](live_event_revenue_fan_ltv_bi/), and [FinTech Lifecycle Redshift/dbt Analytics](fintech_lifecycle_redshift_dbt_analytics/).*
 
 ---
 
